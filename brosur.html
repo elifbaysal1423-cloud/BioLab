@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A4 Üç Kırım Broşür: Oksijenli Solunum — BioLab 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/brochure.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-22 12 12)" />
+            <path d="M6.5 13.5c1.5-2 3-1 4-3s2.5-1 3.5-2.5 2 1 3.5-1" />
+          </svg>
+        </span>
+        <span>
+          BioLab 10
+          <span class="brand-sub">Baskıya Hazır Broşür Tasarımı</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="odevler.html" class="active">Yapılan Ödevler</a></li>
+          <li><a href="index.html#ekip">Ekibimiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ödev İçi Sekme Çubuğu -->
+  <div class="topic-subnav no-print">
+    <div class="container topic-subnav-inner">
+      <div class="topic-breadcrumb">
+        <a href="odevler.html">← Yapılan Ödevler</a>
+        <span>/</span>
+        <span>Oksijenli Solunum (Ödev 01)</span>
+      </div>
+      <div class="topic-tabs">
+        <a href="oksijenli-solunum.html" class="topic-tab">🧬 Konu Rehberi</a>
+        <a href="simulasyon.html" class="topic-tab">⚡ Simülasyon</a>
+        <a href="sunum.html" class="topic-tab">🖥️ Ders Sunumu</a>
+        <a href="brosur.html" class="topic-tab active">📄 A4 Broşür</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Broşür Kontrol Çubuğu -->
+  <section class="brochure-toolbar no-print">
+    <div class="container brochure-toolbar-inner">
+      <div>
+        <span class="badge badge-amber">A4 Yatay • Çift Yüzlü Üç Kırım (Trifold)</span>
+        <h1 style="font-size:1.35rem; margin:0.3rem 0 0;">Oksijenli Solunum Okul Broşürü</h1>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem;">
+        <button class="btn btn-secondary btn-sm" id="toggle-folds-btn">✂️ Katlama Çizgileri: Açık</button>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Yazdır / PDF Olarak Kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Broşür Sayfaları -->
+  <main class="brochure-workspace show-folds" id="brochure-root">
+    <!-- ==================== SAYFA 1: DIŞ YÜZ ==================== -->
+    <div class="sheet-wrapper">
+      <div class="sheet-label no-print">
+        <span>SAYFA 1 — DIŞ YÜZ (Sol: İç Katlama • Orta: Arka Kapak • Sağ: Ön Kapak)</span>
+        <span>A4 Yatay (297mm × 210mm) • Baskı Ayarı: Arka Plan Grafikleri Açık</span>
+      </div>
+
+      <article class="trifold-sheet" aria-label="Broşür Dış Yüz">
+        <!-- SOL PANEL: İÇ KATLAMA (Temel Kavramlar & Ek Bilgiler) -->
+        <section class="trifold-panel" style="background:#f8fbfa;">
+          <div>
+            <div class="b-head-bar">
+              <div class="b-stage-num" style="background:var(--teal-600);">?</div>
+              <div>
+                <div class="b-loc">Temel Kavramlar • s. 58 &amp; 61</div>
+                <h2 class="b-title">Sık Karıştırılanlar &amp; Ek Bilgiler</h2>
+              </div>
+            </div>
+
+            <div class="b-box" style="background:#fffbeb; border-color:#fde68a;">
+              <div class="b-box-title" style="color:#b45309;">⚠️ Nefes Alıp Verme ≠ Hücresel Solunum</div>
+              <p style="margin:0; color:#451a03;">
+                <strong>Nefes alıp verme</strong>, akciğerlerdeki gaz değişimidir. <strong>Hücresel solunum</strong> ise organik besinlerin hücre içinde enzimlerle parçalanarak <strong>ATP</strong> üretilmesidir. Yürürken, düşünürken hatta uyurken bile sürer!
+              </p>
+            </div>
+
+            <div class="b-box">
+              <div class="b-box-title" style="color:var(--teal-700);">🔋 Mitokondri: Enerji Santrali</div>
+              <p style="margin:0; color:#334155;">
+                Ökaryotlarda çift zarlı mitokondrinin iç sıvısı olan <strong>matrikste</strong> Krebs döngüsü, kıvrımlı iç zarı olan <strong>kristada</strong> ise yüzey alanı artırılarak ETS (yüksek ATP üretimi) gerçekleşir. Prokaryotlarda ise sitoplazma ve hücre zarının iç yüzeyi kullanılır.
+              </p>
+            </div>
+
+            <div class="b-box" style="background:#f0f9ff; border-color:#bae6fd;">
+              <div class="b-box-title" style="color:var(--glycolysis);">🧬 Elektron Taşıyıcı Koenzimler</div>
+              <ul class="b-list">
+                <li><strong>NAD⁺ → NADH:</strong> Glikoliz, piruvat oksidasyonu ve Krebs'te elektron + proton alarak indirgenir.</li>
+                <li><strong>FAD → FADH₂:</strong> Krebs döngüsünde 2e⁻ ve 2H⁺ alarak ETS'ye elektron taşır.</li>
+              </ul>
+            </div>
+
+            <div class="b-box" style="margin-bottom:0;">
+              <div class="b-box-title" style="color:var(--ets);">⚖️ Oksijenli vs Oksijensiz Solunum</div>
+              <p style="margin:0; color:#334155;">
+                Her ikisinde de ETS vardır; ancak oksijensiz solunumda son elektron alıcısı O<sub>2</sub> yerine NO<sub>3</sub>⁻, SO<sub>4</sub>²⁻ veya CO<sub>2</sub>'dir. Oksijenli solunumda besin tamamen parçalandığından <strong>daha fazla ATP</strong> üretilir.
+              </p>
+            </div>
+          </div>
+
+          <div class="b-foot">
+            <span>BioLab 10 • Bilgi Kartı</span>
+            <span>İç Katlama</span>
+          </div>
+        </section>
+
+        <!-- ORTA PANEL: ARKA KAPAK (Kontrol Noktası + Ekip + Kaynakça) -->
+        <section class="trifold-panel" style="background:#ffffff;">
+          <div>
+            <div class="b-head-bar">
+              <div class="b-stage-num" style="background:#0f172a;">✓</div>
+              <div>
+                <div class="b-loc">Kontrol Noktası • s. 62</div>
+                <h2 class="b-title">3 Evre Enerji &amp; Madde Özeti</h2>
+              </div>
+            </div>
+
+            <div class="b-eq">
+              C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + <span style="color:#fbbf24;">ATP</span> + ısı
+            </div>
+
+            <table class="b-mini-table">
+              <thead>
+                <tr>
+                  <th>Evre</th>
+                  <th>Yer (Ökaryot)</th>
+                  <th>Çıktılar (1 Glikoz)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Glikoliz</strong></td>
+                  <td>Sitoplazma</td>
+                  <td>2 Piruvat, <strong>Net 2 ATP</strong>, 2 NADH</td>
+                </tr>
+                <tr>
+                  <td><strong>2a. Piruvat Oks.</strong></td>
+                  <td>Matriks</td>
+                  <td>2 Asetil-CoA, 2 CO<sub>2</sub>, 2 NADH</td>
+                </tr>
+                <tr>
+                  <td><strong>2b. Krebs (×2)</strong></td>
+                  <td>Matriks</td>
+                  <td>4 CO<sub>2</sub>, 6 NADH, 2 FADH<sub>2</sub>, <strong>2 ATP</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>3. ETS</strong></td>
+                  <td>Krista</td>
+                  <td><strong>En Çok ATP</strong>, H<sub>2</sub>O, Isı</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="b-box" style="background:#effcf9; border-color:#99f6e4; margin-top:0.65rem;">
+              <div class="b-box-title" style="color:var(--teal-700);">👥 Hazırlayan Biyoloji Grubu (BioLab 10)</div>
+              <div style="display:grid; grid-template-columns:1fr; gap:0.2rem; color:#0f172a; font-size:0.72rem;">
+                <span><strong>• Elif Baysal:</strong> Web Tasarımı &amp; Glikoliz</span>
+                <span><strong>• Ecem Kerpiçdöken:</strong> Konu Özetleme</span>
+                <span><strong>• Alp Kaan İşler:</strong> Krebs Döngüsü</span>
+                <span><strong>• Nida Saka:</strong> ETS Evresi</span>
+              </div>
+            </div>
+
+            <div class="b-box" style="background:#0f172a; color:#e2e8f0; border-color:#1e293b;">
+              <div class="b-box-title" style="color:#5eead4;">💻 İnteraktif Web Portalı &amp; Simülasyon</div>
+              <p style="margin:0; font-size:0.73rem; color:#cbd5e1;">
+                Bu broşür, grubumuzun hazırladığı <strong>BioLab 10</strong> web sitesindeki canlı 3 evreli simülasyon ve sınıf sunumuyla entegre olarak tasarlanmıştır.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.68rem; color:#475569; margin-bottom:0.45rem;">
+              <strong>Kaynakça:</strong> MEB 10. Sınıf Biyoloji Ders Kitabı (Türkiye Yüzyılı Maarif Modeli), 1. Tema: Enerji, Sayfalar 56–62.
+            </div>
+            <div class="b-foot">
+              <span>10. Sınıf Biyoloji Ödevi</span>
+              <span>Arka Kapak</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SAĞ PANEL: ÖN KAPAK -->
+        <section class="trifold-panel panel-cover">
+          <div>
+            <span class="cover-kicker">10. Sınıf Biyoloji • 1. Tema: Enerji</span>
+            <h1 class="cover-title">OKSİJENLİ<br /><span style="color:#5eead4;">SOLUNUM</span></h1>
+            <p class="cover-sub">Yeni Müfredata Göre 3 Evrede Hücrenin Enerji Santrali</p>
+          </div>
+
+          <!-- Kapak Vektör Mitokondri İllüstrasyonu -->
+          <div style="margin:0.5rem 0;">
+            <svg viewBox="0 0 280 175" role="img" aria-label="Mitokondri kapak illüstrasyonu">
+              <defs>
+                <linearGradient id="cMito" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#ea580c" />
+                </linearGradient>
+              </defs>
+              <circle cx="140" cy="88" r="78" fill="rgba(20,184,166,0.14)" />
+              <rect x="24" y="34" width="232" height="108" rx="54" fill="url(#cMito)" />
+              <rect x="36" y="46" width="208" height="84" rx="42" fill="#1e1b2e" stroke="#fde68a" stroke-width="2.5" />
+              <path d="M72 47 C78 72, 92 72, 98 47 M132 47 C138 72, 152 72, 158 47 M192 48 C196 72, 210 72, 216 52 M88 129 C94 104, 108 104, 114 129 M152 129 C158 104, 172 104, 178 129"
+                    fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+              <text x="140" y="93" text-anchor="middle" fill="#fde047" font-size="14" font-weight="800" font-family="Space Grotesk, sans-serif">⚡ ATP ENERJİSİ</text>
+              <text x="140" y="162" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="700">1. Glikoliz  •  2. Krebs  •  3. ETS</text>
+            </svg>
+          </div>
+
+          <div style="border-top:1px solid rgba(255,255,255,0.18); padding-top:0.75rem;">
+            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:#5eead4; font-weight:800; margin-bottom:0.3rem;">BioLab 10 Çalışma Grubu</div>
+            <div style="font-size:0.78rem; color:#e2e8f0; font-weight:600; line-height:1.5;">
+              Elif Baysal • Ecem Kerpiçdöken<br />Alp Kaan İşler • Nida Saka
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+
+    <!-- ==================== SAYFA 2: İÇ YÜZ (3 EVRE) ==================== -->
+    <div class="sheet-wrapper">
+      <div class="sheet-label no-print">
+        <span>SAYFA 2 — İÇ YÜZ (Broşür Açıldığında Soldan Sağa: 1. Glikoliz • 2. Krebs Döngüsü • 3. ETS Evresi)</span>
+        <span>A4 Yatay (297mm × 210mm)</span>
+      </div>
+
+      <article class="trifold-sheet" aria-label="Broşür İç Yüz: 3 Evre">
+        <!-- SOL PANEL: 1. EVRE — GLİKOLİZ -->
+        <section class="trifold-panel" style="background:#f8fcff;">
+          <div>
+            <div class="b-head-bar blue">
+              <div class="b-stage-num" style="background:var(--glycolysis);">1</div>
+              <div>
+                <div class="b-loc">Sitoplazma • s. 59</div>
+                <h2 class="b-title" style="color:var(--glycolysis);">Glikoliz Evresi</h2>
+              </div>
+            </div>
+
+            <p style="margin:0 0 0.6rem; color:#334155;">
+              Hücresel solunumda glikoz kullanıldığında ilk tepkime <strong>glikoliz</strong> ile başlar. Çeşitli enzimlerin kontrolünde hücrenin <strong>sitoplazmasında</strong> 6 karbonlu glikoz, 3 karbonlu <strong>2 piruvat</strong> (pirüvik asit) molekülüne parçalanır.
+            </p>
+
+            <!-- Mini SVG Glikoliz Şeması -->
+            <div class="b-box" style="background:#e0f2fe; border-color:#bae6fd; text-align:center;">
+              <svg viewBox="0 0 250 74" aria-label="Glikoliz karbon şeması">
+                <circle cx="24" cy="20" r="6" fill="#0284c7" /><circle cx="38" cy="20" r="6" fill="#0284c7" />
+                <circle cx="52" cy="20" r="6" fill="#0284c7" /><circle cx="66" cy="20" r="6" fill="#0284c7" />
+                <circle cx="80" cy="20" r="6" fill="#0284c7" /><circle cx="94" cy="20" r="6" fill="#0284c7" />
+                <text x="59" y="40" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Glikoz (6C)</text>
+
+                <path d="M108 20 L144 20" stroke="#0284c7" stroke-width="2.5" />
+                <polygon points="142,15 151,20 142,25" fill="#0284c7" />
+                <text x="128" y="13" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">-2 ATP</text>
+                <text x="128" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#059669">+4 ATP</text>
+
+                <circle cx="164" cy="20" r="5.5" fill="#0ea5e9" /><circle cx="177" cy="20" r="5.5" fill="#0ea5e9" /><circle cx="190" cy="20" r="5.5" fill="#0ea5e9" />
+                <circle cx="210" cy="20" r="5.5" fill="#0ea5e9" /><circle cx="223" cy="20" r="5.5" fill="#0ea5e9" /><circle cx="236" cy="20" r="5.5" fill="#0ea5e9" />
+                <text x="200" y="40" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">2 Piruvat (3C)</text>
+
+                <text x="125" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">2 NAD⁺ + 4e⁻ + 4H⁺ → 2 NADH + 2H⁺</text>
+              </svg>
+            </div>
+
+            <div class="b-stat-row">
+              <div class="b-stat" style="background:#fee2e2; color:#b91c1c;">2 ATP Harcanır</div>
+              <div class="b-stat" style="background:#fef3c7; color:#b45309;">4 ATP Sentezlenir</div>
+              <div class="b-stat" style="background:#d1fae5; color:#047857;">NET: 2 ATP</div>
+              <div class="b-stat" style="background:#ccfbf1; color:#0f766e;">+2 NADH</div>
+            </div>
+
+            <div class="b-box" style="margin-bottom:0;">
+              <div class="b-box-title" style="color:var(--glycolysis);">Neden Çok Önemlidir?</div>
+              <ul class="b-list">
+                <li>Solunum ve fermantasyon gibi tüm metabolik yollarda <strong>ortak</strong> gerçekleşir.</li>
+                <li>Bu durum canlılıkta <strong>ortak bir biyokimyasal temel</strong> olduğunu kanıtlar.</li>
+                <li>Oluşan 2 NADH, elektronlarını mitokondri kristasındaki ETS'ye taşır.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="b-foot">
+            <span>1. Evre: Glikoliz</span>
+            <span>Sitoplazma</span>
+          </div>
+        </section>
+
+        <!-- ORTA PANEL: 2. EVRE — KREBS (SİTRİK ASİT) DÖNGÜSÜ -->
+        <section class="trifold-panel" style="background:#fffafb;">
+          <div>
+            <div class="b-head-bar rose">
+              <div class="b-stage-num" style="background:var(--krebs);">2</div>
+              <div>
+                <div class="b-loc">Mitokondri Matriksi • s. 59–60</div>
+                <h2 class="b-title" style="color:var(--krebs);">Krebs (Sitrik Asit) Döngüsü</h2>
+              </div>
+            </div>
+
+            <div class="b-box" style="background:#fff7ed; border-color:#fed7aa;">
+              <div class="b-box-title" style="color:#c2410c;">🔗 Bağlantı: Piruvatın Oksidasyonu</div>
+              <p style="margin:0; color:#431407;">
+                Piruvat doğrudan Krebs'e katılamaz. Mitokondriye giren her piruvat <strong>1 CO<sub>2</sub> çıkışı</strong> ve <strong>1 NADH</strong> oluşumuyla 2 karbonlu <strong>Asetil-CoA</strong>'ya dönüşür.<br />
+                <strong style="font-family:var(--font-mono); font-size:0.72rem;">2 Piruvat → 2 Asetil-CoA + 2 CO₂ + 2 NADH</strong>
+              </p>
+            </div>
+
+            <!-- Mini SVG Krebs Çarkı -->
+            <div class="b-box" style="background:#fff1f2; border-color:#fecdd3; text-align:center;">
+              <svg viewBox="0 0 250 96" aria-label="Krebs döngüsü karbon şeması">
+                <circle cx="125" cy="50" r="34" fill="#fff" stroke="#e11d48" stroke-width="4" stroke-dasharray="170 16" />
+                <text x="125" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">KREBS</text>
+                <text x="125" y="60" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9f1239">×2 Tur</text>
+
+                <rect x="6" y="10" width="66" height="22" rx="6" fill="#ea580c" />
+                <text x="39" y="24" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">2 Asetil-CoA</text>
+
+                <rect x="176" y="10" width="68" height="22" rx="6" fill="#be123c" />
+                <text x="210" y="24" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">4 CO₂ Çıkışı</text>
+
+                <rect x="6" y="64" width="66" height="22" rx="6" fill="#0f766e" />
+                <text x="39" y="78" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">6 NADH</text>
+
+                <rect x="176" y="64" width="68" height="22" rx="6" fill="#4f46e5" />
+                <text x="210" y="78" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">2 FADH₂</text>
+
+                <text x="125" y="12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">6C → 5C → 4C</text>
+              </svg>
+            </div>
+
+            <ul class="b-list" style="margin-bottom:0.55rem;">
+              <li>1937'de <strong>Hans Krebs</strong> tarafından açıklanmıştır.</li>
+              <li>2C Asetil-CoA, 4C bileşikle birleşip <strong>6C</strong> oluşturur; sırasıyla <strong>5C</strong> ve <strong>4C</strong> bileşiklere dönüşür.</li>
+              <li>Her karbon azalmasında <strong>1 CO<sub>2</sub></strong> çıkışı gerçekleşir.</li>
+              <li>1 glikoz için 2 kez döner; toplam <strong>4 CO<sub>2</sub>, 6 NADH, 2 FADH<sub>2</sub> ve 2 ATP</strong> üretilir.</li>
+            </ul>
+
+            <div class="b-stat-row" style="margin-bottom:0;">
+              <div class="b-stat" style="background:#ffe4e6; color:#be123c;">Toplam 6 CO₂</div>
+              <div class="b-stat" style="background:#fef3c7; color:#b45309;">+2 ATP (Krebs)</div>
+            </div>
+          </div>
+
+          <div class="b-foot">
+            <span>2. Evre: Krebs Döngüsü</span>
+            <span>Mitokondri Matriksi</span>
+          </div>
+        </section>
+
+        <!-- SAĞ PANEL: 3. EVRE — ETS EVRESİ -->
+        <section class="trifold-panel" style="background:#f8f9ff;">
+          <div>
+            <div class="b-head-bar indigo">
+              <div class="b-stage-num" style="background:var(--ets);">3</div>
+              <div>
+                <div class="b-loc">Mitokondri Kristası • s. 60–61</div>
+                <h2 class="b-title" style="color:var(--ets);">ETS (Elektron Taşıma) Evresi</h2>
+              </div>
+            </div>
+
+            <p style="margin:0 0 0.55rem; color:#334155;">
+              Oksijenli solunumda kazanılan <strong>ATP'lerin büyük bir kısmı</strong> bu evrede üretilir. Ökaryotlarda kıvrımlı iç zarda (<strong>krista</strong>), prokaryotlarda hücre zarının iç yüzeyinde konumlanan protein yapılı taşıyıcılarla gerçekleşir.
+            </p>
+
+            <!-- Mini SVG ETS Basamak Şeması -->
+            <div class="b-box" style="background:#eef2ff; border-color:#c7d2fe; text-align:center;">
+              <svg viewBox="0 0 250 92" aria-label="ETS elektron basamak şeması">
+                <text x="12" y="16" font-size="8.5" font-weight="800" fill="#0f766e">10 NADH</text>
+                <text x="12" y="32" font-size="8.5" font-weight="800" fill="#4f46e5">2 FADH₂</text>
+                <!-- Basamaklar -->
+                <rect x="64" y="10" width="28" height="12" rx="4" fill="#6366f1" />
+                <rect x="92" y="24" width="28" height="12" rx="4" fill="#4f46e5" />
+                <rect x="120" y="38" width="28" height="12" rx="4" fill="#0ea5e9" />
+                <rect x="148" y="52" width="28" height="12" rx="4" fill="#0f9d8a" />
+                <circle cx="78" cy="10" r="4" fill="#fbbf24" />
+                <circle cx="106" cy="24" r="4" fill="#fbbf24" />
+                <circle cx="134" cy="38" r="4" fill="#fbbf24" />
+                <circle cx="162" cy="52" r="4" fill="#fbbf24" />
+
+                <rect x="164" y="8" width="78" height="26" rx="8" fill="#f59e0b" />
+                <text x="203" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">⚡ EN ÇOK ATP</text>
+
+                <rect x="108" y="70" width="134" height="18" rx="6" fill="#0f172a" />
+                <text x="175" y="82" text-anchor="middle" font-size="8" font-weight="800" fill="#7dd3fc">½O₂ + 2e⁻ + 2H⁺ → H₂O</text>
+              </svg>
+            </div>
+
+            <ul class="b-list" style="margin-bottom:0.6rem;">
+              <li>NADH ve FADH<sub>2</sub> protonları (H⁺) matrikste kalırken elektronlar indirgenme-yükseltgenme ile ETS boyunca iner.</li>
+              <li>Son basamakta <strong>oksijen (O<sub>2</sub>)</strong> elektronları ve protonları alarak <strong>su (H<sub>2</sub>O)</strong> oluşturur ve akışın sürmesini sağlar.</li>
+              <li>Açığa çıkan enerjinin büyük kısmı <strong>ATP</strong> sentezinde kullanılır, bir kısmı <strong>ısı</strong> olarak ortama verilir.</li>
+            </ul>
+
+            <div class="b-box" style="background:#fff1f2; border-color:#fecdd3; margin-bottom:0;">
+              <div class="b-box-title" style="color:#be123c;">🌡️ Sıcaklık &amp; Enzim Notu (s. 61)</div>
+              <p style="margin:0; color:#881337;">
+                Oksijenli solunum <strong>enzim kontrolünde</strong> gerçekleştiği için sıcaklık değişimlerinden doğrudan etkilenir; aşırı sıcaklıkta enzimler bozulur.
+              </p>
+            </div>
+          </div>
+
+          <div class="b-foot">
+            <span>3. Evre: ETS</span>
+            <span>Mitokondri Kristası</span>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const toggleBtn = document.getElementById("toggle-folds-btn");
+    const root = document.getElementById("brochure-root");
+    toggleBtn?.addEventListener("click", () => {
+      const showing = root.classList.toggle("show-folds");
+      toggleBtn.textContent = showing ? "✂️ Katlama Çizgileri: Açık" : "✂️ Katlama Çizgileri: Kapalı";
+    });
+  </script>
+</body>
+</html>

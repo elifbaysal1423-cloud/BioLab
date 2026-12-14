@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ders Sunumu: Oksijenli Solunum (3 Evre) — BioLab 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/presentation.css" />
+</head>
+<body class="pres-body">
+  <!-- Üst Sunum Çubuğu -->
+  <header class="pres-topbar">
+    <div class="pres-top-left">
+      <a href="odevler.html" class="pres-btn">← Yapılan Ödevler</a>
+      <a href="oksijenli-solunum.html" class="pres-btn">🧬 Konu Rehberi</a>
+      <span style="font-family:var(--font-display); font-weight:700; font-size:0.95rem; color:#fff;">BioLab 10 • Oksijenli Solunum Sunumu</span>
+    </div>
+    <div class="pres-top-right">
+      <button class="pres-btn" id="pres-grid-btn" title="Kısayol: G">⊞ Tüm Slaytlar</button>
+      <button class="pres-btn" id="pres-notes-btn" title="Kısayol: N">📝 Konuşmacı Notu</button>
+      <a href="simulasyon.html" class="pres-btn" style="border-color:#14b8a6; color:#5eead4;">⚡ Simülasyon</a>
+      <button class="pres-btn" id="pres-fullscreen" title="Kısayol: F">⛶ Tam Ekran</button>
+    </div>
+  </header>
+
+  <!-- Slaytlar -->
+  <main class="pres-stage">
+    <!-- SLAYT 1: KAPAK -->
+    <section class="slide slide-dark active" data-title="Kapak: Oksijenli Solunum" data-speaker="Tüm Ekip" data-note="Sunuma kısa bir giriş yapın: Bugün 10. sınıf yeni müfredatındaki 3 evreli oksijenli solunumu anlatıp canlı simülasyonumuzu göstereceğiz.">
+      <div class="slide-header">
+        <span class="pill-dark">10. Sınıf Biyoloji • 1. Tema: Enerji</span>
+        <span class="speaker-chip">BioLab 10 Çalışma Grubu</span>
+      </div>
+      <div class="slide-body" style="align-items:flex-start;">
+        <h1 style="font-size:clamp(2.4rem, 5vw, 4rem); line-height:1.08; margin-bottom:1rem;">
+          Oksijenli Solunum
+          <span style="display:block; color:#5eead4; font-size:0.55em; margin-top:0.4rem;">3 Evrede Hücrenin Enerji Üretimi</span>
+        </h1>
+        <p class="slide-lead">
+          Glikoliz, Krebs (Sitrik Asit) Döngüsü ve Elektron Taşıma Sistemi (ETS) — MEB Türkiye Yüzyılı Maarif Modeli 10. Sınıf Biyoloji Ders Kitabı (s. 56–62)
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.5rem;">
+          <span class="pill-dark">Elif Baysal</span>
+          <span class="pill-dark">Ecem Kerpiçdöken</span>
+          <span class="pill-dark">Alp Kaan İşler</span>
+          <span class="pill-dark">Nida Saka</span>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>İpucu: Klavye ok tuşları (← →) ile geçebilir, F ile tam ekran yapabilirsiniz.</span>
+        <span>BioLab 10 • 2026</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 2: NEDEN ENERJİ & KAVRAM AYRIMI -->
+    <section class="slide" data-title="Hücresel Solunum vs Nefes Alıp Verme" data-speaker="Ecem Kerpiçdöken" data-note="Sayfa 56 ve 58'deki spor/uyku örneğini özetleyin. Nefes alıp vermenin sadece gaz değişimi olduğunu, hücresel solunumun ise hücre içinde ATP üretimi olduğunu vurgulayın.">
+      <div class="slide-header">
+        <span class="badge badge-teal">Giriş &amp; Kavram Özeti • s. 56 &amp; 58</span>
+        <span class="speaker-chip">🎤 Ecem Kerpiçdöken</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title">Nefes Alıp Verme ≠ Hücresel Solunum</h2>
+        <p class="slide-lead">Yürürken, koşarken, düşünürken hatta uyurken bile hücrelerimiz sürekli enerjiye (ATP) ihtiyaç duyar.</p>
+        <div class="slide-cols-2">
+          <div class="s-card" style="border-left:5px solid #0284c7;">
+            <h3 style="color:#0284c7;">🫁 Nefes Alıp Verme (Soluk Alıp Verme)</h3>
+            <ul>
+              <li>Akciğer alveolleri gibi solunum organlarındaki <strong>gaz değişimini</strong> ifade eder.</li>
+              <li>Dış ortamdan O<sub>2</sub> alınır, CO<sub>2</sub> dışarı verilir.</li>
+              <li>Hücrelere oksijen ulaştırmaya yardımcı olur ancak <strong>ATP üretmez</strong>.</li>
+            </ul>
+          </div>
+          <div class="s-card" style="border-left:5px solid #0f9d8a;">
+            <h3 style="color:#0c7e6f;">⚡ Hücresel Solunum</h3>
+            <ul>
+              <li>Organik besin moleküllerinin <strong>hücre içinde</strong> enzimlerle parçalanarak <strong>ATP enerjisi</strong> üretilmesidir.</li>
+              <li>Tüm canlıların yaşamını sürdürebilmesi için kesintisiz devam eder.</li>
+              <li><strong>Oksijenli</strong> ve <strong>oksijensiz</strong> solunum olmak üzere iki şekilde gerçekleşir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>1. Tema: Enerji</span>
+        <span>Oksijenli Solunum Sunumu</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: OKSİJENLİ SOLUNUM TANIMI & DENKLEM -->
+    <section class="slide" data-title="Tanım, Gerçekleştiği Yer & Genel Denklem" data-speaker="Ecem Kerpiçdöken" data-note="Prokaryot ve ökaryot ayrımını özetleyin. Sadeleştirilmiş denklemi tahtada birlikte okuyun.">
+      <div class="slide-header">
+        <span class="badge badge-teal">Temel Kavramlar • s. 58</span>
+        <span class="speaker-chip">🎤 Ecem Kerpiçdöken</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title">Oksijenli Solunum (Aerobik Solunum) Nedir?</h2>
+        <div class="equation-box" style="margin-bottom:1.35rem;">
+          <span class="eq-label">Sadeleştirilmiş Genel Denklem</span>
+          C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + <span class="eq-o2">6O<sub>2</sub></span> &nbsp;→&nbsp; <span class="eq-co2">6CO<sub>2</sub></span> + 6H<sub>2</sub>O + <span class="eq-atp">ATP</span> + ısı
+          <div style="font-size:0.75rem; color:#94a3b8; margin-top:0.45rem;">(Açık form: C₆H₁₂O₆ + 6O₂ + 6H₂O → 6CO₂ + 12H₂O + ATP + ısı)</div>
+        </div>
+        <div class="slide-cols-3">
+          <div class="s-card">
+            <h3 style="color:var(--teal-700);">🎯 Son Elektron Alıcısı</h3>
+            <p style="margin:0; font-size:0.95rem; color:#334155;">Son elektron alıcısı <strong>oksijendir (O<sub>2</sub>)</strong>. Besin inorganik CO<sub>2</sub> ve H<sub>2</sub>O'ya kadar parçalandığı için en yüksek ATP üretilir.</p>
+          </div>
+          <div class="s-card">
+            <h3 style="color:var(--glycolysis);">🦠 Prokaryotlarda</h3>
+            <p style="margin:0; font-size:0.95rem; color:#334155;">Mitokondri bulunmadığı için <strong>sitoplazmada</strong> ve <strong>hücre zarının iç yüzeyinde</strong> gerçekleşir.</p>
+          </div>
+          <div class="s-card">
+            <h3 style="color:var(--atp);">🧬 Ökaryotlarda</h3>
+            <p style="margin:0; font-size:0.95rem; color:#334155;">Tüm ökaryot canlılarda <strong>sitoplazmada başlar</strong>, hücrenin enerji santrali <strong>mitokondride tamamlanır</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>MEB 10. Sınıf Biyoloji s. 58</span>
+        <span>BioLab 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: 3 EVREYE GENEL BAKIŞ -->
+    <section class="slide" data-title="Yeni Müfredata Göre 3 Evre" data-speaker="Elif Baysal" data-note="Yeni müfredatta 3 ana evre olduğunu özellikle belirtin: Glikoliz, Krebs Döngüsü ve ETS Evresi. Ardından 1. evre olan Glikoliz'e geçin.">
+      <div class="slide-header">
+        <span class="badge badge-amber">Yeni Müfredat • Görsel 1.23</span>
+        <span class="speaker-chip">🎤 Elif Baysal</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title">Oksijenli Solunum 3 Evrede Gerçekleşir</h2>
+        <div class="slide-cols-3">
+          <div class="s-card" style="border-top:6px solid var(--glycolysis); background:#f0f9ff;">
+            <span class="badge badge-blue" style="margin-bottom:0.65rem;">1. EVRE</span>
+            <h3 style="font-size:1.35rem; color:var(--glycolysis);">Glikoliz</h3>
+            <ul>
+              <li><strong>Yer:</strong> Sitoplazma</li>
+              <li><strong>Olay:</strong> Glikoz (6C) → 2 Piruvat (3C)</li>
+              <li><strong>Kazanç:</strong> Net 2 ATP + 2 NADH</li>
+            </ul>
+          </div>
+          <div class="s-card" style="border-top:6px solid var(--krebs); background:#fff1f2;">
+            <span class="badge badge-rose" style="margin-bottom:0.65rem;">2. EVRE</span>
+            <h3 style="font-size:1.35rem; color:var(--krebs);">Krebs Döngüsü</h3>
+            <ul>
+              <li><strong>Yer:</strong> Mitokondri Matriksi</li>
+              <li><strong>Geçiş:</strong> Piruvatın Oksidasyonu (Asetil-CoA)</li>
+              <li><strong>Kazanç:</strong> 6 CO<sub>2</sub>, 8 NADH, 2 FADH<sub>2</sub>, 2 ATP</li>
+            </ul>
+          </div>
+          <div class="s-card" style="border-top:6px solid var(--ets); background:#eef2ff;">
+            <span class="badge badge-indigo" style="margin-bottom:0.65rem;">3. EVRE</span>
+            <h3 style="font-size:1.35rem; color:var(--ets);">ETS Evresi</h3>
+            <ul>
+              <li><strong>Yer:</strong> Mitokondri Kristası</li>
+              <li><strong>Olay:</strong> NADH &amp; FADH<sub>2</sub> elektron akışı</li>
+              <li><strong>Kazanç:</strong> En Yüksek ATP + H<sub>2</sub>O + Isı</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>Not: Piruvatın oksidasyonu glikoliz ile Krebs arasındaki bağlantı aşamasıdır.</span>
+        <span>Görsel 1.23</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 5: 1. EVRE — GLİKOLİZ -->
+    <section class="slide" data-title="1. Evre: Glikoliz" data-speaker="Elif Baysal" data-note="Başlangıçta 2 ATP harcandığını, 4 ATP üretildiğini ve net kazancın 2 ATP olduğunu vurgulayın. NAD+ koenzimini açıklayın.">
+      <div class="slide-header">
+        <span class="badge badge-blue">1. Evre • Sitoplazma (s. 59)</span>
+        <span class="speaker-chip">🎤 Elif Baysal</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title" style="color:var(--glycolysis);">1. Evre: Glikoliz</h2>
+        <div class="slide-cols-2">
+          <div class="s-card">
+            <h3>Adım Adım Glikoliz</h3>
+            <ul>
+              <li>Enzimlerin kontrolünde <strong>sitoplazmada</strong> gerçekleşir.</li>
+              <li>6 karbonlu glikoz, 3 karbonlu <strong>2 Piruvat (pirüvik asit)</strong> molekülüne parçalanır.</li>
+              <li>Başlangıçta glikozu aktifleştirmek için <strong>2 ATP harcanır</strong>.</li>
+              <li>Sonuçta <strong>4 ATP</strong> ve <strong>2 NADH</strong> sentezlenir → <strong>Net 2 ATP</strong>.</li>
+              <li>Solunum ve fermantasyonda ortak olması, <strong>canlılıkta ortak biyokimyasal temeli</strong> gösterir.</li>
+            </ul>
+          </div>
+          <div style="display:grid; gap:1rem;">
+            <div class="equation-box" style="text-align:left; font-size:0.95rem;">
+              <span class="eq-label">Glikoliz Özeti (Görsel 1.24)</span>
+              Glikoz (6C) + 2 ATP + 2 NAD⁺<br />
+              &nbsp;&nbsp;→ 2 Piruvat (3C) + <span class="eq-atp">4 ATP</span> + <span class="eq-o2">2 NADH</span>
+            </div>
+            <div class="callout callout-blue">
+              <div class="callout-title" style="color:var(--glycolysis);">Koenzim: NAD⁺ → NADH</div>
+              <p style="margin:0; font-size:0.92rem;"><strong>NAD⁺</strong> (nikotinamid adenin dinükleotit) elektron taşıyan bir koenzimdir. Glikolizde elektron ve proton alarak <strong>NADH</strong>'ye indirgenir ve mitokondri kristasındaki ETS'ye aktarılır.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>MEB 10. Sınıf Biyoloji s. 59</span>
+        <span>1. Evre: Glikoliz</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 6: PİRUVATIN OKSİDASYONU & MİTOKONDRİ -->
+    <section class="slide" data-title="Piruvatın Oksidasyonu & Mitokondri" data-speaker="Alp Kaan İşler" data-note="Piruvatın Krebs'e doğrudan giremediğini, bu yüzden 2C Asetil-CoA'ya dönüştüğünü ve ilk CO2 çıkışının burada başladığını belirtin.">
+      <div class="slide-header">
+        <span class="badge badge-rose">2. Evreye Geçiş • s. 59–60</span>
+        <span class="speaker-chip">🎤 Alp Kaan İşler</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title">Piruvatın Oksidasyonu &amp; Mitokondri</h2>
+        <div class="slide-cols-2">
+          <div class="s-card" style="border-left:5px solid #ea580c;">
+            <h3 style="color:#c2410c;">🔗 Glikoliz → Krebs Köprüsü</h3>
+            <ul>
+              <li>3 karbonlu piruvat molekülleri mitokondriye taşınır ancak <strong>doğrudan Krebs döngüsüne katılamaz</strong>.</li>
+              <li>Her bir piruvat; <strong>1 CO<sub>2</sub> çıkışı</strong> ve <strong>1 NADH oluşumu</strong> ile 2 karbonlu <strong>Asetil-CoA</strong>'ya dönüşür.</li>
+              <li>1 Glikoz (2 Piruvat) için: <strong>2 Asetil-CoA + 2 CO<sub>2</sub> + 2 NADH</strong>.</li>
+              <li>Bu geçiş basamağında doğrudan ATP sentezlenmez.</li>
+            </ul>
+          </div>
+          <div class="s-card" style="border-left:5px solid #d97706; background:#fffbeb;">
+            <h3 style="color:#b45309;">🔋 Hücrenin Enerji Santrali: Mitokondri</h3>
+            <ul>
+              <li>Çift katlı zarla çevrilidir.</li>
+              <li><strong>Matriks:</strong> İç sıvı kısımdır; piruvatın oksidasyonu ve <strong>Krebs döngüsü</strong> burada gerçekleşir.</li>
+              <li><strong>Krista:</strong> İç zarın kıvrımlarıdır; yüzey alanını artırarak <strong>ETS'de ATP üretimini</strong> destekler.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>Görsel 1.25 • Piruvatın mitokondride Asetil-CoA'ya dönüşümü</span>
+        <span>BioLab 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 7: 2. EVRE — KREBS DÖNGÜSÜ -->
+    <section class="slide" data-title="2. Evre: Krebs (Sitrik Asit) Döngüsü" data-speaker="Alp Kaan İşler" data-note="Hans Krebs'in 1937 keşfini, 6C -> 5C -> 4C dönüşümünü ve her glikoz için döngünün 2 kez döndüğünü vurgulayın.">
+      <div class="slide-header">
+        <span class="badge badge-rose">2. Evre • Mitokondri Matriksi (s. 60)</span>
+        <span class="speaker-chip">🎤 Alp Kaan İşler</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title" style="color:var(--krebs);">2. Evre: Krebs (Sitrik Asit) Döngüsü</h2>
+        <div class="slide-cols-2">
+          <div class="s-card">
+            <h3>Döngü Nasıl İşler?</h3>
+            <ul>
+              <li>Alman bilim insanı <strong>Hans Krebs</strong> tarafından <strong>1937</strong> yılında açıklanmıştır.</li>
+              <li>2C Asetil-CoA, döngünün sonundaki 4C bileşikle birleşerek <strong>6 karbonlu</strong> molekül oluşturur.</li>
+              <li>6C → <strong>5C</strong> → <strong>4C</strong> dönüşümünde her karbon azalmasında <strong>CO<sub>2</sub></strong> çıkar.</li>
+              <li>Son oluşan 4C bileşik tekrar döngüye katılır.</li>
+              <li>Her 1 glikoz için 2 Asetil-CoA olduğundan döngü <strong>2 kez</strong> gerçekleşir.</li>
+            </ul>
+          </div>
+          <div style="display:grid; gap:0.9rem; align-content:center;">
+            <div class="s-card" style="background:#fff1f2; border-color:#fecdd3;">
+              <h3 style="color:var(--krebs); margin-bottom:0.75rem;">2 Tur Krebs Döngüsü Çıktıları (1 Glikoz)</h3>
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.7rem; font-family:var(--font-mono); font-weight:800; font-size:1.1rem;">
+                <div style="background:#fff; padding:0.75rem; border-radius:12px; color:#be123c;">4 CO₂</div>
+                <div style="background:#fff; padding:0.75rem; border-radius:12px; color:#d97706;">2 ATP</div>
+                <div style="background:#fff; padding:0.75rem; border-radius:12px; color:#0c7e6f;">6 NADH</div>
+                <div style="background:#fff; padding:0.75rem; border-radius:12px; color:#4f46e5;">2 FADH₂</div>
+              </div>
+            </div>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary); text-align:center;">
+              <strong>Hatırlatma:</strong> Piruvat oksidasyonundan gelen 2 CO₂ ile birlikte toplam <strong>6 CO₂</strong> salınmış olur!
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>MEB 10. Sınıf Biyoloji s. 60 • Görsel 1.26</span>
+        <span>2. Evre: Krebs Döngüsü</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 8: 3. EVRE — ETS EVRESİ -->
+    <section class="slide" data-title="3. Evre: Elektron Taşıma Sistemi (ETS)" data-speaker="Nida Saka" data-note="ATP'lerin büyük kısmının burada üretildiğini, oksijenin son elektron alıcısı olarak suyu oluşturduğunu ve FAD koenzimini açıklayın.">
+      <div class="slide-header">
+        <span class="badge badge-indigo">3. Evre • Mitokondri Kristası (s. 60–61)</span>
+        <span class="speaker-chip">🎤 Nida Saka</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title" style="color:var(--ets);">3. Evre: Elektron Taşıma Sistemi (ETS)</h2>
+        <div class="slide-cols-2">
+          <div class="s-card">
+            <h3>Elektron Şelalesi &amp; Yüksek ATP</h3>
+            <ul>
+              <li>Ökaryotlarda mitokondrinin kıvrımlı iç zarında (<strong>krista</strong>), prokaryotlarda hücre zarının iç yüzeyinde gerçekleşir.</li>
+              <li>Önceki evrelerden gelen <strong>10 NADH</strong> ve <strong>2 FADH<sub>2</sub></strong> elektronlarını protein yapılı taşıyıcılara aktarır.</li>
+              <li>İndirgenme-yükseltgenme tepkimeleriyle <strong>ATP'lerin büyük bir kısmı</strong> bu evrede üretilir; enerjinin bir kısmı <strong>ısı</strong> olarak yayılır.</li>
+              <li>Son basamakta <strong>O<sub>2</sub></strong>, elektron ve protonlarla birleşerek <strong>H<sub>2</sub>O</strong> oluşturur: <code>½O₂ + 2e⁻ + 2H⁺ → H₂O</code>.</li>
+            </ul>
+          </div>
+          <div style="display:grid; gap:1rem; align-content:center;">
+            <div class="equation-box" style="font-size:1rem;">
+              <span class="eq-label">Son Elektron Alıcısı Tepkimesi (Görsel 1.27)</span>
+              <span class="eq-o2">½O₂</span> + 2e⁻ + 2H⁺ &nbsp;→&nbsp; <strong>H₂O</strong> + <span class="eq-atp">En Çok ATP</span>
+            </div>
+            <div class="callout" style="background:#eef2ff; border-color:#c7d2fe; border-left-color:var(--ets);">
+              <div class="callout-title" style="color:var(--ets);">Ek Bilgi: FAD → FADH₂ (s. 61)</div>
+              <p style="margin:0; font-size:0.92rem;"><strong>FAD</strong> (flavin adenin dinükleotit), Krebs döngüsünde 2 elektron ve 2 proton alarak indirgenen ve ETS'ye elektron taşıyan koenzimdir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>MEB 10. Sınıf Biyoloji s. 60–61 • Görsel 1.27</span>
+        <span>3. Evre: ETS</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 9: SICAKLIK ETKİSİ & OKSİJENSİZ SOLUNUMLA FARKI -->
+    <section class="slide" data-title="Sıcaklık Etkisi & Kısa Karşılaştırma" data-speaker="Nida Saka" data-note="Oksijenli solunumun enzim kontrolünde olduğu için sıcaklıktan etkilendiğini ve oksijensiz solunumla en temel farkının ETS'deki son elektron alıcısı olduğunu belirtin.">
+      <div class="slide-header">
+        <span class="badge badge-indigo">ETS &amp; Çevresel Faktörler • s. 61</span>
+        <span class="speaker-chip">🎤 Nida Saka</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title">Sıcaklık Etkisi &amp; Oksijensiz Solunumla Farkı</h2>
+        <div class="slide-cols-2">
+          <div class="s-card" style="border-top:5px solid #f59e0b;">
+            <h3>🌡️ Neden Sıcaklıktan Etkilenir?</h3>
+            <ul>
+              <li>Oksijenli solunumun tüm evreleri <strong>enzim kontrolünde</strong> gerçekleşir.</li>
+              <li>Çok düşük sıcaklıkta tepkimeler yavaşlar.</li>
+              <li>Optimum sıcaklıkta (~37°C) hız en yüksektir.</li>
+              <li>Aşırı yüksek sıcaklıkta enzimlerin yapısı bozulur (<strong>denatürasyon</strong>) ve solunum durur.</li>
+            </ul>
+          </div>
+          <div class="s-card" style="border-top:5px solid #0f9d8a;">
+            <h3>⚖️ Oksijenli vs Oksijensiz Solunum</h3>
+            <ul>
+              <li><strong>Her ikisinde de</strong> glikoliz, Krebs ve ETS görev alır.</li>
+              <li><strong>Oksijenli solunumda</strong> son elektron alıcısı <strong>O<sub>2</sub></strong>'dir → daha fazla ATP üretilir.</li>
+              <li><strong>Oksijensiz solunumda</strong> (bazı bakteri ve arkeler) son elektron alıcısı NO<sub>3</sub>⁻, SO<sub>4</sub>²⁻, CO<sub>2</sub> gibi oksijen dışı inorganik maddelerdir → daha az ATP üretilir.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>MEB 10. Sınıf Biyoloji s. 61</span>
+        <span>BioLab 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 10: CANLI SİMÜLASYONA GEÇİŞ -->
+    <section class="slide slide-dark" data-title="Canlı Simülasyon Gösterimi" data-speaker="Elif Baysal & Tüm Ekip" data-note="Burada 'Simülasyonu Canlı Başlat' butonuna tıklayarak tahtada önce normal 37°C O2 açık akışı, sonra O2 kapalı tıkanmayı ve 60°C denatürasyonu canlı gösterin!">
+      <div class="slide-header">
+        <span class="pill-dark">Etkileşimli Laboratuvar Gösterimi</span>
+        <span class="speaker-chip">🎤 Elif Baysal &amp; Tüm Ekip</span>
+      </div>
+      <div class="slide-body" style="align-items:center; text-align:center;">
+        <div style="font-size:3.2rem; margin-bottom:0.5rem;">⚡🔬</div>
+        <h2 class="slide-title" style="max-width:18ch;">Şimdi Canlı Simülasyonda Gözlemleyelim!</h2>
+        <p class="slide-lead" style="margin-inline:auto;">
+          Web sitemizde hazırladığımız interaktif simülasyonda 3 evreyi adım adım çalıştıracak, ardından <strong>oksijeni kapatıp</strong> ve <strong>sıcaklığı artırarak</strong> tepkimelerin nasıl etkilendiğini canlı test edeceğiz.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem; margin-top:0.5rem;">
+          <a href="simulasyon.html" target="_blank" class="btn btn-amber" style="font-size:1.05rem; padding:0.95rem 1.8rem;">
+            🚀 Canlı Simülasyonu Aç (Yeni Sekme)
+          </a>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>Deney 1: Optimum 37°C + O₂ Var • Deney 2: O₂ Yok • Deney 3: 60°C Enzim Denatürasyonu</span>
+        <span>BioLab 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 11: KONTROL NOKTASI ENERJİ BİLANÇOSU -->
+    <section class="slide" data-title="Kontrol Noktası: Büyük Resim & Özet" data-speaker="Ecem Kerpiçdöken" data-note="Sayfa 62'deki Kontrol Noktası tablosuyla tüm konuyu toparlayın. Toplam 6 CO2, 10 NADH, 2 FADH2 çıktısını sınıfça tekrar edin.">
+      <div class="slide-header">
+        <span class="badge badge-amber">Kontrol Noktası &amp; Genel Özet • s. 62</span>
+        <span class="speaker-chip">🎤 Ecem Kerpiçdöken</span>
+      </div>
+      <div class="slide-body">
+        <h2 class="slide-title">1 Glikozun 3 Evredeki Tam Bilançosu</h2>
+        <div class="bio-table-wrap">
+          <table class="bio-table">
+            <thead>
+              <tr>
+                <th>Evre</th>
+                <th>Konum</th>
+                <th>CO<sub>2</sub></th>
+                <th>NADH / FADH<sub>2</sub></th>
+                <th>ATP Üretimi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--glycolysis);">1. Glikoliz</strong></td>
+                <td>Sitoplazma</td>
+                <td>—</td>
+                <td>2 NADH</td>
+                <td>2 harcanır, 4 üretilir (<strong>Net 2 ATP</strong>)</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#ea580c;">2a. Piruvat Oksidasyonu</strong></td>
+                <td>Mitokondri Matriksi</td>
+                <td>2 CO<sub>2</sub></td>
+                <td>2 NADH</td>
+                <td>Üretilmez</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--krebs);">2b. Krebs Döngüsü (×2)</strong></td>
+                <td>Mitokondri Matriksi</td>
+                <td>4 CO<sub>2</sub></td>
+                <td>6 NADH + 2 FADH<sub>2</sub></td>
+                <td><strong>2 ATP</strong></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--ets);">3. ETS Evresi</strong></td>
+                <td>Mitokondri Kristası</td>
+                <td>O<sub>2</sub> → H<sub>2</sub>O</td>
+                <td>Elektronlar aktarılır</td>
+                <td><strong>ATP'lerin Büyük Çoğunluğu</strong> + Isı</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>Toplam Taşıyıcı: 10 NADH + 2 FADH₂ • Toplam Gaz Çıkışı: 6 CO₂</span>
+        <span>Sayfa 62</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 12: KAPANIŞ & KAYNAKÇA -->
+    <section class="slide slide-dark" data-title="Kapanış, Broşür & Teşekkürler" data-speaker="Tüm Ekip" data-note="Sınıfa hazırladığımız basılı A4 broşürleri dağıtın veya portaldan Kontrol Noktası testini birlikte çözmeyi teklif edin!">
+      <div class="slide-header">
+        <span class="pill-dark">Teşekkürler</span>
+        <span class="speaker-chip">BioLab 10 Ekibi</span>
+      </div>
+      <div class="slide-body" style="align-items:center; text-align:center;">
+        <h2 class="slide-title" style="font-size:clamp(2.2rem, 4.2vw, 3.3rem);">Dinlediğiniz İçin Teşekkürler!</h2>
+        <p class="slide-lead" style="margin-inline:auto;">
+          <strong>Elif Baysal</strong> (Web Tasarımı &amp; Glikoliz) • <strong>Ecem Kerpiçdöken</strong> (Konu Özetleme)<br />
+          <strong>Alp Kaan İşler</strong> (Krebs Döngüsü) • <strong>Nida Saka</strong> (ETS Evresi)
+        </p>
+        <div class="s-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.18); color:#e2e8f0; max-width:640px; width:100%; margin-bottom:1.25rem;">
+          <strong style="color:#5eead4; display:block; margin-bottom:0.35rem;">📚 Kaynakça</strong>
+          MEB 10. Sınıf Biyoloji Ders Kitabı (Türkiye Yüzyılı Maarif Modeli, 1. Tema: Enerji, s. 56–62, tymm.meb.gov.tr)
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
+          <a href="brosur.html" class="btn btn-amber">📄 Broşürü Aç</a>
+          <a href="oksijenli-solunum.html#kontrol-noktasi" class="btn btn-primary">✓ Sınıfça Testi Çöz (8 Soru)</a>
+        </div>
+      </div>
+      <div class="slide-footer-meta">
+        <span>Sorularınız için hazırız!</span>
+        <span>BioLab 10 • 2026</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Konuşmacı Notları Çekmecesi -->
+  <div class="notes-drawer" id="notes-drawer">
+    <div id="notes-text"></div>
+  </div>
+
+  <!-- Alt Navigasyon Çubuğu -->
+  <footer class="pres-bottombar">
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <button class="pres-btn" id="pres-prev">← Önceki</button>
+      <button class="pres-btn active" id="pres-next">Sonraki →</button>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; color:#cbd5e1;" id="slide-counter">1 / 12</div>
+  </footer>
+
+  <!-- Tüm Slaytlar Genel Bakış Izgarası -->
+  <div class="overview-modal" id="overview-modal" aria-label="Tüm slaytlar genel bakış">
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script src="js/presentation.js"></script>
+</body>
+</html>

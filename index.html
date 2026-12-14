@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioLab 10 — 10. Sınıf Biyoloji Grubu Ödev & Sunum Portalı</title>
+  <meta name="description" content="Elif Baysal, Ecem Kerpiçdöken, Alp Kaan İşler ve Nida Saka'nın 10. Sınıf Biyoloji ödevleri, interaktif simülasyonları, ders sunumları ve broşürleri." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sade & Düzenli Üst Menü -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-22 12 12)" />
+            <path d="M6.5 13.5c1.5-2 3-1 4-3s2.5-1 3.5-2.5 2 1 3.5-1" />
+          </svg>
+        </span>
+        <span>
+          BioLab 10
+          <span class="brand-sub">Biyoloji Proje &amp; Sunum Portalı</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Ana Sayfa</a></li>
+          <li><a href="odevler.html">Yapılan Ödevler</a></li>
+          <li><a href="#ekip">Ekibimiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Bölümü (Genel Grup Portalı) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-teal">10. Sınıf Biyoloji Çalışma Grubu</span>
+          <h1 class="hero-title">
+            Biyoloji ödevlerimizi <span class="accent">simülasyon, sunum ve tasarımla</span> yayınlıyoruz.
+          </h1>
+          <p class="hero-desc">
+            Dört kişilik biyoloji grubumuzun dönem boyunca farklı ünitelerde hazırladığı tüm ödevleri, interaktif deney simülasyonlarını, akıllı tahta sunumlarını ve baskıya hazır broşürleri bu ortak portalda topluyoruz.
+          </p>
+
+          <div class="hero-actions">
+            <a href="odevler.html" class="btn btn-primary">
+              <span>📚</span> Yapılan Ödevleri Gör
+            </a>
+            <a href="#ekip" class="btn btn-secondary">
+              <span>👥</span> Ekibimizi Tanı
+            </a>
+          </div>
+
+          <div class="hero-members-strip" aria-label="Grup üyeleri">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--ink-muted); margin-right:0.25rem;">GRUP:</span>
+            <span class="member-pill"><span class="member-dot" style="background:#0f9d8a;"></span>Elif Baysal</span>
+            <span class="member-pill"><span class="member-dot" style="background:#f59e0b;"></span>Ecem Kerpiçdöken</span>
+            <span class="member-pill"><span class="member-dot" style="background:#e11d48;"></span>Alp Kaan İşler</span>
+            <span class="member-pill"><span class="member-dot" style="background:#6366f1;"></span>Nida Saka</span>
+          </div>
+        </div>
+
+        <!-- Hero Portal Önizleme Kartı -->
+        <div class="hero-visual-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+            <span class="badge badge-teal">BioLab 10 Dijital Laboratuvar</span>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">4 MODÜL / ÖDEV</span>
+          </div>
+
+          <p style="font-size:0.92rem; color:var(--ink-secondary); margin:0 0 1.15rem;">
+            Her biyoloji ödevimizi sınıfta kolayca sunabilmek ve konuyu görselleştirmek için dört standart formatta hazırlıyoruz:
+          </p>
+
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; margin-bottom:1.15rem;">
+            <div style="background:var(--teal-50); border:1px solid var(--teal-100); border-radius:14px; padding:0.9rem;">
+              <div style="font-size:1.3rem; margin-bottom:0.25rem;">🧬</div>
+              <strong style="display:block; font-size:0.92rem;">Konu Rehberi</strong>
+              <span style="font-size:0.78rem; color:var(--ink-secondary);">MEB müfredatına uyumlu özet &amp; test</span>
+            </div>
+            <div style="background:var(--glycolysis-bg); border:1px solid var(--glycolysis-border); border-radius:14px; padding:0.9rem;">
+              <div style="font-size:1.3rem; margin-bottom:0.25rem;">⚡</div>
+              <strong style="display:block; font-size:0.92rem;">Canlı Simülasyon</strong>
+              <span style="font-size:0.78rem; color:var(--ink-secondary);">Etkileşimli laboratuvar deneyleri</span>
+            </div>
+            <div style="background:var(--ets-bg); border:1px solid var(--ets-border); border-radius:14px; padding:0.9rem;">
+              <div style="font-size:1.3rem; margin-bottom:0.25rem;">🖥️</div>
+              <strong style="display:block; font-size:0.92rem;">Ders Sunumu</strong>
+              <span style="font-size:0.78rem; color:var(--ink-secondary);">Akıllı tahta için tam ekran slaytlar</span>
+            </div>
+            <div style="background:var(--atp-bg); border:1px solid var(--atp-border); border-radius:14px; padding:0.9rem;">
+              <div style="font-size:1.3rem; margin-bottom:0.25rem;">📄</div>
+              <strong style="display:block; font-size:0.92rem;">A4 Broşür</strong>
+              <span style="font-size:0.78rem; color:var(--ink-secondary);">Tek tıkla baskıya hazır üç kırım PDF</span>
+            </div>
+          </div>
+
+          <div style="background:#0f172a; color:#f8fafc; border-radius:16px; padding:0.95rem 1.1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:#5eead4; font-weight:800;">Son Eklenen Ödev (Ödev 01)</div>
+              <div style="font-weight:700; font-size:0.96rem;">Oksijenli Solunum (3 Evre)</div>
+            </div>
+            <a href="odevler.html" class="btn btn-amber btn-sm">Ödevi Seç →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yapılan Ödevler Bölümü -->
+    <section class="section section-alt" id="odevler">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-blue">Ödev Kataloğu</span>
+            <h2 class="section-title">Yapılan Ödevler</h2>
+            <p class="section-sub">
+              İncelemek veya sınıfta sunmak istediğiniz ödevi aşağıdan seçebilirsiniz. Yeni ödevler hazırlandıkça buraya eklenecektir.
+            </p>
+          </div>
+          <a href="odevler.html" class="btn btn-secondary btn-sm">Tüm Ödevler Sayfası →</a>
+        </div>
+        <div class="card-grid-3" id="assignments-grid"></div>
+      </div>
+    </section>
+
+    <!-- Ekibimiz & Görev Dağılımı -->
+    <section class="section" id="ekip">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-teal">Çalışma Grubumuz &amp; Görev Dağılımı</span>
+            <h2 class="section-title">BioLab 10 Ekibi</h2>
+            <p class="section-sub">
+              Web tasarımı, konu özetleme ve evre anlatımlarını birlikte yürüten 10. sınıf biyoloji grubumuz.
+            </p>
+          </div>
+        </div>
+        <div class="card-grid-4" id="team-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#fff; margin-bottom:0.75rem;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-22 12 12)" />
+                <path d="M6.5 13.5c1.5-2 3-1 4-3s2.5-1 3.5-2.5 2 1 3.5-1" />
+              </svg>
+            </span>
+            <span>BioLab 10</span>
+          </div>
+          <p style="font-size:0.9rem; max-width:38ch; margin:0;">
+            Elif Baysal, Ecem Kerpiçdöken, Alp Kaan İşler ve Nida Saka tarafından 10. Sınıf Biyoloji ödevlerini yayınlamak ve sunmak için hazırlanan ortak dijital portal.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Portal Gezinme</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="odevler.html">Yapılan Ödevler</a></li>
+            <li><a href="oksijenli-solunum.html">Ödev 01: Oksijenli Solunum</a></li>
+            <li><a href="#ekip">Ekibimiz &amp; Görev Dağılımı</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kaynakça &amp; Müfredat</h4>
+          <ul class="footer-links">
+            <li>MEB 10. Sınıf Biyoloji Ders Kitabı (TYMM)</li>
+            <li>1. Tema: Enerji • Sayfalar 56–62</li>
+            <li>Netlify &amp; GitHub Pages uyumlu statik yayın</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 BioLab 10 — Elif Baysal, Ecem Kerpiçdöken, Alp Kaan İşler, Nida Saka</span>
+        <span>Eğitim &amp; Ders Sunumu Amaçlı Hazırlanmıştır</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

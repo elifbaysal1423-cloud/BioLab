@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İnteraktif Oksijenli Solunum Simülasyonu — BioLab 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/simulation.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-22 12 12)" />
+            <path d="M6.5 13.5c1.5-2 3-1 4-3s2.5-1 3.5-2.5 2 1 3.5-1" />
+          </svg>
+        </span>
+        <span>
+          BioLab 10
+          <span class="brand-sub">İnteraktif Biyoloji Laboratuvarı</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="odevler.html" class="active">Yapılan Ödevler</a></li>
+          <li><a href="index.html#ekip">Ekibimiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ödev İçi Sekme Çubuğu -->
+  <div class="topic-subnav">
+    <div class="container topic-subnav-inner">
+      <div class="topic-breadcrumb">
+        <a href="odevler.html">← Yapılan Ödevler</a>
+        <span>/</span>
+        <span>Oksijenli Solunum (Ödev 01)</span>
+      </div>
+      <div class="topic-tabs">
+        <a href="oksijenli-solunum.html" class="topic-tab">🧬 Konu Rehberi</a>
+        <a href="simulasyon.html" class="topic-tab active">⚡ Simülasyon</a>
+        <a href="sunum.html" class="topic-tab">🖥️ Ders Sunumu</a>
+        <a href="brosur.html" class="topic-tab">📄 A4 Broşür</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="sim-shell">
+    <div class="container">
+      <div class="sim-top-bar">
+        <div>
+          <span class="badge badge-teal">Canlı Laboratuvar • MEB 10. Sınıf 3 Evre</span>
+          <h1 style="font-size:clamp(1.6rem, 2.8vw, 2.2rem); margin:0.35rem 0 0;">Oksijenli Solunum Simülasyonu</h1>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <a href="sunum.html" class="btn btn-secondary btn-sm">🖥️ Sunum Modu</a>
+          <a href="brosur.html" class="btn btn-secondary btn-sm">📄 Broşür</a>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <!-- SOL: İnteraktif Hücre & Mitokondri Sahnesi -->
+        <section class="sim-stage-card" aria-label="Oksijenli solunum görsel sahnesi">
+          <div class="sim-stage-header">
+            <div class="stage-pills" role="tablist" aria-label="Evre seçimi">
+              <button class="stage-pill active" data-step="0">0. Başlangıç</button>
+              <button class="stage-pill" data-step="1">1. Glikoliz</button>
+              <button class="stage-pill" data-step="2">2a. Piruvat Oks.</button>
+              <button class="stage-pill" data-step="3">2b. Krebs Döngüsü</button>
+              <button class="stage-pill" data-step="4">3. ETS Evresi</button>
+              <button class="stage-pill" data-step="5">✓ Bilanço</button>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.76rem; color:#94a3b8;">Bölgelere tıklayarak inceleyin</span>
+          </div>
+
+          <!-- CANLI SVG SAHNE -->
+          <div class="sim-canvas-wrap">
+            <svg id="sim-svg" class="sim-svg anim-paused" viewBox="0 0 960 490" role="img" aria-label="Ökaryot hücrede oksijenli solunumun 3 evresi">
+              <defs>
+                <linearGradient id="gCyto" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0c2a44" />
+                  <stop offset="100%" stop-color="#0a1f36" />
+                </linearGradient>
+                <linearGradient id="gMitoShell" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+                <linearGradient id="gMitoMatrix" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2a1d12" />
+                  <stop offset="100%" stop-color="#1e1624" />
+                </linearGradient>
+                <linearGradient id="gEtsBar" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#14b8a6" />
+                </linearGradient>
+                <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+
+              <!-- SİTOPLAZMA KUTUSU -->
+              <g id="zone-glycolysis" class="clickable-zone zone-active" data-inspect="cytoplasm">
+                <rect x="20" y="24" width="235" height="442" rx="24" fill="url(#gCyto)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2" />
+                <text x="137" y="54" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="800" font-family="Space Grotesk, sans-serif">SİTOPLAZMA</text>
+                <text x="137" y="72" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">1. EVRE: GLİKOLİZ</text>
+
+                <!-- Glikoz 6C -->
+                <g data-inspect="glucose" class="clickable-zone" transform="translate(52, 92)">
+                  <rect x="-8" y="-8" width="186" height="58" rx="14" fill="rgba(2,132,199,0.22)" stroke="#38bdf8" stroke-opacity="0.5" />
+                  <circle cx="15" cy="14" r="9.5" fill="#38bdf8" />
+                  <circle cx="43" cy="14" r="9.5" fill="#38bdf8" />
+                  <circle cx="71" cy="14" r="9.5" fill="#38bdf8" />
+                  <circle cx="99" cy="14" r="9.5" fill="#38bdf8" />
+                  <circle cx="127" cy="14" r="9.5" fill="#38bdf8" />
+                  <circle cx="155" cy="14" r="9.5" fill="#38bdf8" />
+                  <text x="85" y="40" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">Glikoz (C₆H₁₂O₆ • 6C)</text>
+                </g>
+
+                <!-- Glikoliz Akış Oku -->
+                <path d="M137 156 L137 296" stroke="#38bdf8" stroke-width="3.5" class="anim-dash" />
+                <polygon points="130,292 137,306 144,292" fill="#38bdf8" />
+
+                <!-- 2 ATP Harcanır -->
+                <g transform="translate(36, 178)">
+                  <rect x="0" y="0" width="84" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#f87171" />
+                  <text x="42" y="20" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="800">-2 ATP</text>
+                </g>
+
+                <!-- 4 ATP Üretilir (Net 2) -->
+                <g transform="translate(148, 224)" filter="url(#glowAmber)">
+                  <rect x="0" y="0" width="92" height="38" rx="11" fill="#f59e0b" />
+                  <text x="46" y="17" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">+4 ATP</text>
+                  <text x="46" y="31" text-anchor="middle" fill="#451a03" font-size="9.5" font-weight="800">(Net 2 ATP)</text>
+                </g>
+
+                <!-- 2 NADH Çıkışı -->
+                <g transform="translate(36, 232)">
+                  <rect x="0" y="0" width="86" height="30" rx="10" fill="rgba(20,184,166,0.24)" stroke="#2dd4bf" />
+                  <text x="43" y="19" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="800">+2 NADH</text>
+                </g>
+
+                <!-- 2 Piruvat (3C) -->
+                <g transform="translate(42, 314)">
+                  <rect x="0" y="0" width="190" height="68" rx="14" fill="rgba(14,165,233,0.18)" stroke="#38bdf8" />
+                  <circle cx="30" cy="22" r="8.5" fill="#0ea5e9" />
+                  <circle cx="52" cy="22" r="8.5" fill="#0ea5e9" />
+                  <circle cx="74" cy="22" r="8.5" fill="#0ea5e9" />
+                  <circle cx="116" cy="22" r="8.5" fill="#0ea5e9" />
+                  <circle cx="138" cy="22" r="8.5" fill="#0ea5e9" />
+                  <circle cx="160" cy="22" r="8.5" fill="#0ea5e9" />
+                  <text x="95" y="50" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">2 Piruvat (3C + 3C)</text>
+                </g>
+
+                <text x="137" y="428" text-anchor="middle" fill="#94a3b8" font-size="10.5">Tüm canlılarda ortak başlangıç</text>
+              </g>
+
+              <!-- MİTOKONDRİ DIŞ & İÇ ZAR GÖVDESİ -->
+              <g>
+                <!-- Dış Zar -->
+                <rect x="282" y="24" width="658" height="442" rx="115" fill="url(#gMitoShell)" opacity="0.92" />
+                <!-- İç Matriks -->
+                <rect x="298" y="40" width="626" height="410" rx="100" fill="url(#gMitoMatrix)" stroke="#f59e0b" stroke-width="3" />
+                <!-- Krista Kıvrımları (Üst & Alt) -->
+                <path d="M400 41 C410 74, 428 74, 438 41 M520 41 C530 74, 548 74, 558 41 M650 41 C660 76, 680 76, 690 41 M770 43 C776 76, 796 78, 808 48"
+                      fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+                <path d="M420 449 C430 416, 448 416, 458 449 M555 449 C565 416, 583 416, 593 449 M690 449 C700 416, 718 416, 728 449"
+                      fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+                <text x="612" y="68" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="800" font-family="Space Grotesk, sans-serif">MİTOKONDRİ (MATRİKS &amp; KRİSTA)</text>
+              </g>
+
+              <!-- KOENZİM ELEKTRON TAŞIMA HATTI (Üst Köprüler -> ETS) -->
+              <g id="zone-nadh-paths" class="zone-dim">
+                <path d="M122 246 L122 104 L676 104 L676 146" fill="none" stroke="#2dd4bf" stroke-width="2.5" class="anim-dash" />
+                <rect x="330" y="90" width="236" height="24" rx="12" fill="#0f766e" />
+                <text x="448" y="106" text-anchor="middle" fill="#ccfbf1" font-size="10.5" font-weight="800">NADH &amp; FADH₂ Elektronları → ETS'ye</text>
+              </g>
+
+              <!-- 2a. PİRUVATIN OKSİDASYONU -->
+              <g id="zone-pyruvate" class="clickable-zone zone-dim" data-inspect="pyruvate">
+                <path d="M234 348 L314 348" stroke="#fb923c" stroke-width="4" class="anim-dash" />
+                <polygon points="310,341 324,348 310,355" fill="#fb923c" />
+
+                <rect x="318" y="294" width="118" height="106" rx="16" fill="rgba(234,88,12,0.2)" stroke="#fb923c" stroke-width="2" />
+                <text x="377" y="316" text-anchor="middle" fill="#fed7aa" font-size="11" font-weight="800">Piruvatın</text>
+                <text x="377" y="331" text-anchor="middle" fill="#fed7aa" font-size="11" font-weight="800">Oksidasyonu</text>
+                <!-- 2C Asetil-CoA -->
+                <circle cx="364" cy="354" r="8" fill="#fb923c" />
+                <circle cx="386" cy="354" r="8" fill="#fb923c" />
+                <text x="377" y="382" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">2 Asetil-CoA (2C)</text>
+
+                <!-- 2 CO2 ve 2 NADH çıkışları -->
+                <g transform="translate(324, 240)">
+                  <rect x="0" y="0" width="106" height="42" rx="10" fill="rgba(225,29,72,0.24)" stroke="#fb7185" />
+                  <text x="53" y="18" text-anchor="middle" fill="#fecdd3" font-size="10.5" font-weight="800">2 CO₂ Çıkışı</text>
+                  <text x="53" y="33" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="800">+ 2 NADH</text>
+                </g>
+              </g>
+
+              <!-- 2b. KREBS (SİTRİK ASİT) DÖNGÜSÜ -->
+              <g id="zone-krebs" class="clickable-zone zone-dim" data-inspect="krebs">
+                <!-- Asetil-CoA -> Krebs Oku -->
+                <path d="M438 340 Q462 332 474 304" fill="none" stroke="#fb7185" stroke-width="3" class="anim-dash" />
+
+                <!-- Dönen Krebs Halkası -->
+                <g class="krebs-spinner">
+                  <circle cx="515" cy="258" r="76" fill="none" stroke="#e11d48" stroke-width="7" stroke-dasharray="135 24" />
+                  <circle cx="515" cy="182" r="9" fill="#fb7185" />
+                  <circle cx="591" cy="258" r="9" fill="#f43f5e" />
+                  <circle cx="515" cy="334" r="9" fill="#fda4af" />
+                  <circle cx="439" cy="258" r="9" fill="#e11d48" />
+                </g>
+
+                <circle cx="515" cy="258" r="58" fill="rgba(159,18,57,0.34)" stroke="#fb7185" stroke-opacity="0.45" />
+                <text x="515" y="246" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800" font-family="Space Grotesk, sans-serif">2. KREBS</text>
+                <text x="515" y="263" text-anchor="middle" fill="#fecdd3" font-size="11" font-weight="700">DÖNGÜSÜ (×2)</text>
+                <text x="515" y="280" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">6C → 5C → 4C</text>
+
+                <!-- Krebs Çıktı Etiketleri -->
+                <g transform="translate(454, 130)">
+                  <rect x="0" y="0" width="122" height="32" rx="10" fill="rgba(225,29,72,0.28)" stroke="#fb7185" />
+                  <text x="61" y="20" text-anchor="middle" fill="#ffe4e6" font-size="11" font-weight="800">4 CO₂ (Top: 6)</text>
+                </g>
+                <g transform="translate(448, 356)">
+                  <rect x="0" y="0" width="136" height="44" rx="12" fill="rgba(15,23,42,0.85)" stroke="#fbbf24" />
+                  <text x="68" y="18" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="800">+2 ATP</text>
+                  <text x="68" y="34" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="700">6 NADH • 2 FADH₂</text>
+                </g>
+              </g>
+
+              <!-- 3. EVRE: ETS (ELEKTRON TAŞIMA SİSTEMİ — KRİSTA BASAMAKLARI) -->
+              <g id="zone-ets" class="clickable-zone zone-dim" data-inspect="ets">
+                <rect x="638" y="132" width="262" height="270" rx="22" fill="rgba(79,70,229,0.18)" stroke="#818cf8" stroke-width="2" />
+                <text x="769" y="158" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="800" font-family="Space Grotesk, sans-serif">3. ETS EVRESİ (KRİSTA)</text>
+                <text x="769" y="175" text-anchor="middle" fill="#a5b4fc" font-size="10.5">10 NADH + 2 FADH₂ → Elektron Basamakları</text>
+
+                <!-- Basamaklı Protein Kompleksleri (Ders Kitabı Görsel 1.27 İlhamı) -->
+                <rect x="656" y="196" width="38" height="20" rx="6" fill="url(#gEtsBar)" />
+                <rect x="690" y="218" width="38" height="20" rx="6" fill="url(#gEtsBar)" />
+                <rect x="724" y="240" width="38" height="20" rx="6" fill="url(#gEtsBar)" />
+                <rect x="758" y="262" width="38" height="20" rx="6" fill="url(#gEtsBar)" />
+                <rect x="792" y="284" width="44" height="22" rx="6" fill="#0f9d8a" />
+
+                <!-- Hareketli Elektronlar (e⁻) -->
+                <g transform="translate(668, 192)">
+                  <circle class="electron-dot" cx="0" cy="0" r="6.5" fill="#fde047" stroke="#fff" stroke-width="1.5" />
+                  <circle class="electron-dot d2" cx="0" cy="0" r="6.5" fill="#38bdf8" stroke="#fff" stroke-width="1.5" />
+                  <circle class="electron-dot d3" cx="0" cy="0" r="6.5" fill="#f472b6" stroke="#fff" stroke-width="1.5" />
+                </g>
+
+                <!-- Enerji -> ATP Çıkışı -->
+                <g transform="translate(760, 192)" filter="url(#glowAmber)">
+                  <rect x="0" y="0" width="124" height="46" rx="13" fill="#f59e0b" />
+                  <text x="62" y="19" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">⚡ EN ÇOK ATP</text>
+                  <text x="62" y="36" text-anchor="middle" fill="#451a03" font-size="10" font-weight="800">+ Isı Enerjisi</text>
+                </g>
+
+                <!-- Son Elektron Alıcısı O2 -> H2O -->
+                <g data-inspect="oxygen" class="clickable-zone" transform="translate(656, 326)">
+                  <rect x="0" y="0" width="226" height="58" rx="14" fill="rgba(14,165,233,0.22)" stroke="#38bdf8" />
+                  <text x="113" y="22" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800">Son Elektron Alıcısı: O₂</text>
+                  <text x="113" y="42" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="JetBrains Mono, monospace">½O₂ + 2e⁻ + 2H⁺ → H₂O</text>
+                </g>
+              </g>
+
+              <!-- O2 Kapalı Uyarı Katmanı -->
+              <g id="ets-blocked-badge" style="display:none;">
+                <rect x="646" y="222" width="246" height="72" rx="16" fill="rgba(190,18,60,0.94)" stroke="#fda4af" stroke-width="2" />
+                <text x="769" y="252" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">⛔ ETS TIKANDI (O₂ YOK)</text>
+                <text x="769" y="274" text-anchor="middle" fill="#ffe4e6" font-size="11" font-weight="600">Son elektron alıcısı olmadığı için durdu</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Durum Uyarısı -->
+          <div id="sim-alert" class="sim-alert" role="status">
+            <span>⚠️</span>
+            <span id="sim-alert-text"></span>
+          </div>
+
+          <!-- Oynatma Kontrolleri -->
+          <div class="sim-playback-bar">
+            <div class="playback-group">
+              <button class="sim-btn sim-btn-play" id="btn-play">▶ Oynat</button>
+              <button class="sim-btn" id="btn-prev">← Önceki</button>
+              <button class="sim-btn" id="btn-next">Sonraki →</button>
+              <button class="sim-btn" id="btn-reset">↺ Sıfırla</button>
+            </div>
+            <div class="playback-group">
+              <span style="font-size:0.78rem; color:#94a3b8; font-weight:700;">HIZ:</span>
+              <button class="sim-btn" data-speed="0.5">0.5x</button>
+              <button class="sim-btn active" data-speed="1">1x</button>
+              <button class="sim-btn" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <!-- Adım Açıklama Paneli -->
+          <div class="sim-narration">
+            <div class="sim-narration-title">
+              <span id="narration-badge" class="badge" style="background:#0f9d8a; color:#fff;">BAŞLANGIÇ</span>
+              <span id="narration-title">Hücreye Glikoz ve Oksijen Girişi</span>
+            </div>
+            <p id="narration-desc"></p>
+          </div>
+        </section>
+
+        <!-- SAĞ: Deney Parametreleri + Canlı Sayaçlar -->
+        <aside class="sim-sidebar">
+          <!-- Deney Değişkenleri -->
+          <div class="sim-panel">
+            <h3>🧪 Deney Kontrolleri</h3>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Oksijen (O₂) Varlığı</span>
+              </div>
+              <div class="toggle-pills">
+                <button class="toggle-pill active" data-o2="on">O₂ Var (Açık)</button>
+                <button class="toggle-pill danger" data-o2="off">O₂ Yok (Kapalı)</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Ortam Sıcaklığı (Enzim Etkisi)</span>
+                <span id="temp-value" class="temp-badge">37°C</span>
+              </div>
+              <input id="temp-slider" class="sim-range" type="range" min="0" max="65" value="37" />
+              <div id="temp-status" style="font-size:0.78rem; font-weight:700; margin-top:0.25rem;">Optimum aralık — enzimler maksimum hızda!</div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Glikoz Miktarı (C₆H₁₂O₆)</span>
+              </div>
+              <div class="toggle-pills toggle-pills-3">
+                <button class="toggle-pill active" data-glucose="1">1 Glikoz</button>
+                <button class="toggle-pill" data-glucose="2">2 Glikoz</button>
+                <button class="toggle-pill" data-glucose="3">3 Glikoz</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canlı Molekül & ATP Bilançosu -->
+          <div class="sim-panel">
+            <h3>📊 Canlı Molekül Bilançosu</h3>
+            <div class="counter-grid">
+              <div class="counter-box">
+                <div class="counter-name">Glikoz (6C)</div>
+                <div class="counter-val" id="cnt-glucose">1</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">Piruvat (3C)</div>
+                <div class="counter-val" id="cnt-piruvat">0</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">CO₂ Çıkışı</div>
+                <div class="counter-val" id="cnt-co2" style="color:var(--krebs);">0</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">H₂O (Net)</div>
+                <div class="counter-val" id="cnt-h2o" style="color:var(--glycolysis);">0</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">NADH</div>
+                <div class="counter-val" id="cnt-nadh" style="color:var(--teal-700);">0</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">FADH₂</div>
+                <div class="counter-val" id="cnt-fadh2" style="color:var(--ets);">0</div>
+              </div>
+            </div>
+
+            <div class="atp-meter-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:800; color:#92400e;">
+                <span>⚡ ATP ÜRETİMİ</span>
+                <span id="atp-label">0 ATP</span>
+              </div>
+              <div class="atp-bar-bg">
+                <div id="atp-bar-fill" class="atp-bar-fill"></div>
+              </div>
+              <div id="atp-detail" style="font-size:0.78rem; color:#78350f; font-weight:600;">Henüz tepkime başlamadı.</div>
+            </div>
+          </div>
+
+          <!-- Tıklanan Bölge Bilgi Kartı -->
+          <div class="sim-panel">
+            <h3>🔍 Yapı / Molekül İnceleyici</h3>
+            <div id="inspector-box" class="inspector-box">
+              <strong>İpucu</strong>
+              Sol taraftaki hücre sahnesinde <em>Sitoplazma, Glikoz, Piruvat Oksidasyonu, Krebs Döngüsü, ETS</em> veya <em>O₂ → H₂O</em> bölgelerine tıklayarak ders kitabı bilgilerini görüntüleyin.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/simulation.js"></script>
+</body>
+</html>
