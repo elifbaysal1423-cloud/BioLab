@@ -310,3 +310,64 @@ body.pres-body {
     min-height: auto;
   }
 }
+
+/* ==========================================================================
+   PDF ÇIKTISI / YAZDIRMA (HER SLAYT 1 TAM YATAY A4 SAYFA)
+   ========================================================================== */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body.pres-body {
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .pres-topbar,
+  .pres-bottombar,
+  .notes-drawer,
+  .overview-modal,
+  .no-print {
+    display: none !important;
+  }
+
+  .pres-stage {
+    display: block !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .slide {
+    display: flex !important;
+    width: 297mm !important;
+    height: 210mm !important;
+    min-height: 210mm !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 14mm 16mm !important;
+    overflow: hidden !important;
+    animation: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+

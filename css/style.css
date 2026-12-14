@@ -906,3 +906,29 @@ sub, sup {
     padding: 1.75rem;
   }
 }
+
+/* Konu Rehberi PDF / Yazdırma Desteği */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .site-header,
+  .topic-subnav,
+  .hero-actions,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .section {
+    padding: 1.25rem 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
+

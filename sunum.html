@@ -20,7 +20,9 @@
     </div>
     <div class="pres-top-right">
       <button class="pres-btn" id="pres-grid-btn" title="Kısayol: G">⊞ Tüm Slaytlar</button>
-      <button class="pres-btn" id="pres-notes-btn" title="Kısayol: N">📝 Konuşmacı Notu</button>
+      <button class="pres-btn" id="pres-notes-btn" title="Kısayol: N">📝 Notlar</button>
+      <button class="pres-btn" data-export-pptx style="border-color:#f59e0b; color:#fde047;" title="PowerPoint (.pptx) olarak indir">📊 PPTX İndir</button>
+      <button class="pres-btn" data-export-pdf style="border-color:#38bdf8; color:#7dd3fc;" title="12 sayfa yatay PDF olarak kaydet">📄 PDF İndir</button>
       <a href="simulasyon.html" class="pres-btn" style="border-color:#14b8a6; color:#5eead4;">⚡ Simülasyon</a>
       <button class="pres-btn" id="pres-fullscreen" title="Kısayol: F">⛶ Tam Ekran</button>
     </div>
@@ -448,9 +450,11 @@
           <strong style="color:#5eead4; display:block; margin-bottom:0.35rem;">📚 Kaynakça</strong>
           MEB 10. Sınıf Biyoloji Ders Kitabı (Türkiye Yüzyılı Maarif Modeli, 1. Tema: Enerji, s. 56–62, tymm.meb.gov.tr)
         </div>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
-          <a href="brosur.html" class="btn btn-amber">📄 Broşürü Aç</a>
-          <a href="oksijenli-solunum.html#kontrol-noktasi" class="btn btn-primary">✓ Sınıfça Testi Çöz (8 Soru)</a>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
+          <button class="btn btn-amber" data-export-pptx>📊 PPTX Olarak İndir</button>
+          <button class="btn btn-secondary" data-export-pdf>📄 PDF Olarak İndir</button>
+          <a href="brosur.html" class="btn btn-secondary">🖨️ Broşürü Aç</a>
+          <a href="oksijenli-solunum.html#kontrol-noktasi" class="btn btn-primary">✓ Sınıfça Testi Çöz</a>
         </div>
       </div>
       <div class="slide-footer-meta">
@@ -484,6 +488,8 @@
     <div class="overview-grid" id="overview-grid"></div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <script src="js/presentation.js"></script>
+  <script src="js/presentation-export.js"></script>
 </body>
 </html>
