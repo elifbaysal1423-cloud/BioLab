@@ -26,7 +26,7 @@ window.BIOLAB_DATA = {
       focus: "Ünite kavramlarının sadeleştirilmesi, genel denklem, özet tablolar ve Kontrol Noktası değerlendirme içerikleri."
     },
     {
-      name: "Alp Kaan İşler",
+      name: "Alp Kağan İşler",
       initials: "AK",
       color: "linear-gradient(135deg, #e11d48, #fb7185)",
       dot: "#e11d48",
@@ -133,7 +133,7 @@ window.BIOLAB_DATA = {
         "2 Laktik asit, 2 H₂O ve 2 O₂"
       ],
       correct: 0,
-      explanation: "3 karbonlu her bir piruvat molekülü mitokondriye geçerek 1 CO₂ çıkışı ve 1 NADH oluşumuyla 2 karbonlu Asetil-CoA'ya dönüşür. 2 piruvattan toplam 2 Asetil-CoA, 2 CO₂ ve 2 NADH oluşur (s. 59)."
+      explanation: "3 karbonlu her bir piruvat molekülü mitokondriye geçerek 1 CO₂ çıkışı ve 1 NADH oluşumuyla kalan 2 karbonlu yapıya Koenzim A (CoA) bağlanması sonucu Asetil-CoA'ya dönüşür. 2 piruvattan toplam 2 Asetil-CoA, 2 CO₂ ve 2 NADH oluşur (s. 59)."
     },
     {
       question: "Bir glikoz molekülünün parçalanması sırasında Krebs döngüsü kaç kez gerçekleşir ve döngüde toplam kaç CO₂, NADH, FADH₂ ve ATP üretilir?",

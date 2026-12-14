@@ -32,15 +32,15 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       badge: "2. EVREYE GEÇİŞ • MİTOKONDRİ MATRİKSİ",
       color: "#ea580c",
-      title: "Piruvatın Oksidasyonu (Asetil-CoA Oluşumu)",
-      desc: "3 karbonlu 2 piruvat mitokondriye taşınır. Doğrudan Krebs'e giremedikleri için her piruvattan 1 CO₂ ayrılır ve 1 NADH oluşur. Böylece 2 karbonlu 2 Asetil-CoA bileşiği sentezlenir.",
-      metrics: { piruvat: 2, asetil: 2, co2: 2, nadh: 4, fadh2: 0, h2o: 0, atpLabel: "Net 2 ATP", atpPct: 14, atpDetail: "Bu geçiş adımında doğrudan ATP üretilmez; 2 NADH ETS'ye hazırlanır." }
+      title: "Piruvatın Oksidasyonu (Koenzim A Bağlanması → Asetil-CoA)",
+      desc: "3 karbonlu 2 piruvat mitokondriye taşınır. Doğrudan Krebs'e giremedikleri için her piruvattan 1 CO₂ ayrılır, 1 NADH oluşur ve kalan 2 karbonlu yapıya Koenzim A (CoA) bağlanarak 2 karbonlu Asetil-CoA (Asetil koenzim A) sentezlenir.",
+      metrics: { piruvat: 2, asetil: 2, co2: 2, nadh: 4, fadh2: 0, h2o: 0, atpLabel: "Net 2 ATP", atpPct: 14, atpDetail: "Bu geçiş adımında doğrudan ATP üretilmez; Koenzim A bağlanır ve 2 NADH oluşur." }
     },
     {
       badge: "2. EVRE • MİTOKONDRİ MATRİKSİ",
       color: "#e11d48",
       title: "Krebs (Sitrik Asit) Döngüsü — 2 Tur",
-      desc: "Her 2C Asetil-CoA, 4C bileşikle birleşip 6C → 5C → 4C dönüşümünü 2 kez tamamlar. Bu döngüde 4 CO₂ (toplam 6 CO₂), 6 NADH (toplam 10 NADH), 2 FADH₂ ve 2 ATP üretilir.",
+      desc: "Her 2C Asetil-CoA, 4C bileşikle birleşerek 6C molekülü oluşturur (bu sırada Koenzim A serbest kalır). 6C → 5C → 4C dönüşümü 2 kez tamamlanır; toplam 4 CO₂ (genel toplam 6 CO₂), 6 NADH, 2 FADH₂ ve 2 ATP üretilir.",
       metrics: { piruvat: 2, asetil: 2, co2: 6, nadh: 10, fadh2: 2, h2o: 0, atpLabel: "4 ATP (+10 NADH, 2 FADH₂)", atpPct: 26, atpDetail: "Glikoliz (2 net) + Krebs (2) = 4 ATP; asıl enerji koenzimlerde taşınıyor!" }
     },
     {
@@ -69,12 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
       text: "Hücresel solunumun temel organik yakıtıdır. Glikoliz tepkimeleriyle 2 molekül 3 karbonlu piruvata (pirüvik asit) kadar parçalanır."
     },
     pyruvate: {
-      title: "Piruvatın Oksidasyonu (2 Piruvat → 2 Asetil-CoA)",
-      text: "Piruvat molekülleri doğrudan Krebs'e giremez. Mitokondriye geçerek her biri 1 CO₂ çıkarır, 1 NADH üretir ve 2 karbonlu Asetil-CoA'ya dönüşür."
+      title: "Piruvatın Oksidasyonu (Koenzim A Bağlanması → Asetil-CoA)",
+      text: "Piruvat molekülleri doğrudan Krebs'e giremez. Mitokondriye geçerek her biri 1 CO₂ çıkarır, 1 NADH üretir ve kalan 2 karbonlu asetil grubuna Koenzim A (CoA) bağlanarak 2 karbonlu Asetil-CoA (Asetil koenzim A) oluşur."
     },
     krebs: {
       title: "Krebs (Sitrik Asit) Döngüsü — Mitokondri Matriksi",
-      text: "1937'de Hans Krebs tarafından açıklanmıştır. 1 glikoz için 2 kez döner: 6C → 5C → 4C dönüşümünde 4 CO₂, 6 NADH, 2 FADH₂ ve 2 ATP üretilir."
+      text: "1937'de Hans Krebs tarafından açıklanmıştır. Asetil-CoA'nın 2C asetil kısmı 4C bileşikle birleşip 6C oluştururken Koenzim A (CoA) serbest kalır. 1 glikoz için 2 kez döner: 4 CO₂, 6 NADH, 2 FADH₂ ve 2 ATP üretilir."
     },
     ets: {
       title: "ETS Evresi — Mitokondri Kristası",

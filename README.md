@@ -1,6 +1,6 @@
 # BioLab 10 — 10. Sınıf Biyoloji Grubu Ödev & Sunum Portalı
 
-**Grup Üyeleri:** Elif Baysal, Ecem Kerpiçdöken, Alp Kaan İşler, Nida Saka  
+**Grup Üyeleri:** Elif Baysal, Ecem Kerpiçdöken, Alp Kağan İşler, Nida Saka  
 **Müfredat:** MEB 10. Sınıf Biyoloji (Türkiye Yüzyılı Maarif Modeli — 1. Tema: Enerji)
 
 ## İçerik
