@@ -1,0 +1,312 @@
+/* ==========================================================================
+   BioLab 10 — Tam Ekran Sınıf Sunumu (Slayt Motoru) Stilleri
+   ========================================================================== */
+
+body.pres-body {
+  background: #07121b;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pres-topbar {
+  height: 58px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(11, 22, 35, 0.92);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.pres-top-left,
+.pres-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pres-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pres-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.pres-btn.active {
+  background: var(--teal-600);
+  border-color: var(--teal-500);
+  color: #fff;
+}
+
+/* Slayt Sahnesi */
+.pres-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  width: min(100%, 1180px);
+  min-height: min(74vh, 660px);
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 28px;
+  padding: clamp(1.75rem, 3.6vw, 3.25rem);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow-y: auto;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: slideEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active {
+  display: flex;
+}
+
+.slide.slide-dark {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.24), transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.22), transparent 42%),
+    linear-gradient(135deg, #062c28 0%, #0a1929 60%, #111827 100%);
+  color: #f8fafc;
+}
+
+.slide.slide-dark h1,
+.slide.slide-dark h2,
+.slide.slide-dark h3 {
+  color: #ffffff;
+}
+
+@keyframes slideEnter {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.speaker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid #e2e8f0;
+}
+
+.slide-dark .speaker-chip {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+}
+
+.slide-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  margin: 0 0 1rem;
+  line-height: 1.15;
+}
+
+.slide-lead {
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  color: var(--ink-secondary);
+  margin: 0 0 1.4rem;
+  max-width: 66ch;
+}
+
+.slide-dark .slide-lead {
+  color: #cbd5e1;
+}
+
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.slide-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.s-card {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem;
+}
+
+.s-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.s-card ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.96rem;
+  color: #334155;
+}
+
+.slide-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.slide-dark .slide-footer-meta {
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: #94a3b8;
+}
+
+/* Konuşmacı Notları Çekmecesi */
+.notes-drawer {
+  display: none;
+  background: #0f172a;
+  border-top: 2px solid var(--teal-500);
+  padding: 0.9rem 1.5rem;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.notes-drawer.open {
+  display: block;
+}
+
+/* Alt Kontrol Çubuğu */
+.pres-bottombar {
+  height: 62px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(11, 22, 35, 0.95);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  flex-shrink: 0;
+}
+
+.progress-track {
+  flex: 1;
+  max-width: 420px;
+  height: 7px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 8%;
+  background: linear-gradient(90deg, #14b8a6, #f59e0b);
+  transition: width 0.3s ease;
+}
+
+/* Izgara Genel Bakış Modalı */
+.overview-modal {
+  display: none;
+  position: fixed;
+  inset: 58px 0 62px 0;
+  background: rgba(7, 18, 27, 0.96);
+  backdrop-filter: blur(12px);
+  z-index: 40;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.overview-modal.open {
+  display: block;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.overview-item {
+  background: #132235;
+  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: left;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.overview-item:hover,
+.overview-item.active {
+  border-color: #14b8a6;
+  background: #163142;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 860px) {
+  .slide-cols-2,
+  .slide-cols-3 {
+    grid-template-columns: 1fr;
+  }
+  body.pres-body {
+    overflow: auto;
+  }
+  .pres-stage {
+    padding: 0.75rem;
+  }
+  .slide {
+    min-height: auto;
+  }
+}
