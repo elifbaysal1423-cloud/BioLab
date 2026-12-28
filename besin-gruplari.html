@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farklı Besin Gruplarından Enerji Eldesi — BioLab 10</title>
+  <meta name="description" content="MEB 10. Sınıf Biyoloji 8. Etkinlik: Karbonhidrat, yağ ve proteinlerin hücresel solunuma katılma yolları, benzerlik ve farklılıkları, yapılandırılmış grid ve bilgi ölçer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .stage-block {
+      border-top: 5px solid var(--teal-500);
+    }
+    .stage-block.carb { border-top-color: var(--glycolysis); }
+    .stage-block.lipid { border-top-color: var(--atp); }
+    .stage-block.protein { border-top-color: var(--ets); }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .carbon-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      vertical-align: middle;
+    }
+    .c-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #0284c7;
+      display: inline-block;
+    }
+    .c-dot.amber { background: #d97706; }
+    .c-dot.indigo { background: #6366f1; }
+    .c-dot.rose { background: #e11d48; }
+
+    .rank-bar-list {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+    .rank-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 96px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .rank-track {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      overflow: hidden;
+    }
+    .rank-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Yapılandırılmış Grid (Sayfa 64-65) */
+    .sgrid-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .sgrid-tile {
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 0.85rem 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sgrid-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--teal-600);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sgrid-question-list {
+      display: grid;
+      gap: 1rem;
+    }
+    .sgrid-q-row {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .sgrid-q-row.ok {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+    .sgrid-q-row.bad {
+      border-color: #e11d48;
+      background: #fff1f2;
+    }
+    .sgrid-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+    }
+    .sgrid-chip {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 0.55rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .sgrid-chip:hover {
+      border-color: var(--teal-500);
+      color: var(--teal-700);
+    }
+    .sgrid-chip.selected {
+      background: var(--teal-600);
+      border-color: var(--teal-600);
+      color: #fff;
+    }
+    .sgrid-q-note {
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .sgrid-board { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .rank-row { grid-template-columns: 100px 1fr 78px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-22 12 12)" />
+            <path d="M6.5 13.5c1.5-2 3-1 4-3s2.5-1 3.5-2.5 2 1 3.5-1" />
+          </svg>
+        </span>
+        <span>
+          BioLab 10
+          <span class="brand-sub">Biyoloji Proje &amp; Sunum Portalı</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="odevler.html" class="active">Yapılan Ödevler</a></li>
+          <li><a href="index.html#ekip">Ekibimiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ödev İçi Sekme Çubuğu -->
+  <div class="topic-subnav">
+    <div class="container topic-subnav-inner">
+      <div class="topic-breadcrumb">
+        <a href="odevler.html">← Yapılan Ödevler</a>
+        <span>/</span>
+        <span>Farklı Besin Gruplarından Enerji Eldesi (Ödev 02)</span>
+      </div>
+      <div class="topic-tabs">
+        <a href="besin-gruplari.html" class="topic-tab active">🧬 Konu Rehberi</a>
+        <a href="besin-simulasyon.html" class="topic-tab">⚡ Simülasyon</a>
+        <a href="besin-sunum.html" class="topic-tab">🖥️ Ders Sunumu</a>
+        <a href="besin-brosur.html" class="topic-tab">📄 A4 Broşür</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Üst Başlık -->
+    <section class="hero" style="padding:3.25rem 0 2.75rem;">
+      <div class="container">
+        <span class="badge badge-teal">1. Tema: Enerji • 8. Etkinlik • MEB 10. Sınıf Ders Kitabı (s. 63–65)</span>
+        <h1 class="hero-title" style="max-width:20ch;">Farklı Besin Gruplarından <span class="accent">Enerji Eldesi</span></h1>
+        <p class="hero-desc" style="max-width:66ch;">
+          Hücrelerimiz yalnızca glikozdan değil; <strong>karbonhidratlar, yağlar ve proteinlerin</strong> yapı taşlarından da enerji (ATP) üretebilir. Her besin grubunun hücresel solunuma hangi basamaktan katıldığını, ortak yönlerini ve kritik farklarını 8. Etkinlik kapsamında inceleyin.
+        </p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a href="besin-simulasyon.html" class="btn btn-primary">⚡ Canlı Simülasyonu Aç</a>
+          <a href="besin-sunum.html" class="btn btn-secondary">🖥️ Ders Sunumuna Geç</a>
+          <a href="besin-brosur.html" class="btn btn-secondary">📄 Broşürü Yazdır</a>
+          <button class="btn btn-secondary" onclick="window.print()">⬇️ Konu Özetini PDF Kaydet</button>
+          <a href="#yapilandirilmis-grid" class="btn btn-secondary">✓ Yapılandırılmış Grid &amp; Test</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. DOĞADAN İLHAM & ENERJİ VERİMİ / KULLANIM SIRASI -->
+    <section class="section">
+      <div class="container">
+        <div class="compare-grid" style="margin-bottom:1.75rem;">
+          <div class="card">
+            <span class="badge badge-amber" style="margin-bottom:0.75rem;">Konuya Başlarken • s. 63</span>
+            <h3>🦅 Kıyı Çamurçulluğu Neden Yağ Depolar?</h3>
+            <p style="color:var(--ink-secondary); margin-bottom:0.75rem;">
+              <strong>Kıyı çamurçulluğu</strong> adlı göçmen kuşlar Alaska'dan Yeni Zelanda'ya kadar <strong>on binlerce kilometreyi mola vermeden</strong> uçabilir. Bu uzun göçten önce vücutlarında yüksek miktarda <strong>yağ</strong> depolarlar.
+            </p>
+            <p style="color:var(--ink-secondary); margin:0;">
+              Çünkü yağlar eşit miktardaki karbonhidrat ve proteinlere göre çok daha fazla <strong>hidrojen (H)</strong> atomu içerir; oksijenli solunumda parçalandıklarında hem <strong>en yüksek ATP enerjisini</strong> hem de uçuş sırasında susuzluğu önleyen <strong>en fazla metabolik suyu (H<sub>2</sub>O)</strong> üretirler.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-teal" style="margin-bottom:0.75rem;">Kritik Karşılaştırma</span>
+            <h3>Kullanım Sırası ≠ Enerji Verimi</h3>
+            <p style="color:var(--ink-secondary); margin-bottom:0.5rem;">
+              Hücrede açlık durumunda enerji eldesi için tüketim sırası <strong>Karbonhidrat → Yağ → Protein</strong> şeklindedir; ancak <strong>1 gramdan</strong> elde edilen enerji miktarı farklıdır:
+            </p>
+            <div class="rank-bar-list">
+              <div class="rank-row">
+                <span style="color:var(--atp);">1. Yağlar</span>
+                <div class="rank-track"><div class="rank-fill" style="width:100%; background:linear-gradient(90deg,#d97706,#f59e0b);"></div></div>
+                <span style="font-family:var(--font-mono); color:var(--atp); text-align:right;">~9 kcal/g</span>
+              </div>
+              <div class="rank-row">
+                <span style="color:var(--ets);">2. Proteinler</span>
+                <div class="rank-track"><div class="rank-fill" style="width:48%; background:linear-gradient(90deg,#4f46e5,#6366f1);"></div></div>
+                <span style="font-family:var(--font-mono); color:var(--ets); text-align:right;">~4,3 kcal/g</span>
+              </div>
+              <div class="rank-row">
+                <span style="color:var(--glycolysis);">3. Karbonhidrat</span>
+                <div class="rank-track"><div class="rank-fill" style="width:44%; background:linear-gradient(90deg,#0284c7,#38bdf8);"></div></div>
+                <span style="font-family:var(--font-mono); color:var(--glycolysis); text-align:right;">~4,2 kcal/g</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="equation-box">
+          <span class="eq-label">Büyük Birleşme Kavşağı — Tüm Besinler Ortak Solunum Yolunda Buluşur</span>
+          <span class="eq-o2">Glikoz (6C)</span> &amp; <span class="eq-atp">Gliserol (3C)</span> + <span class="eq-atp">Yağ Asitleri (2C)</span> + <span class="eq-co2">Amino Asitler (-NH<sub>3</sub>)</span>
+          &nbsp;→&nbsp; <strong>Krebs Döngüsü + ETS</strong> &nbsp;→&nbsp; CO<sub>2</sub> + H<sub>2</sub>O + <span class="eq-atp">ATP</span> + ısı
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SAYFA 64 — 8. ETKİNLİK: 3 ARAŞTIRMA SORUSU -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-blue">8. Etkinlik • 1. Basamak (s. 64)</span>
+            <h2 class="section-title">Etkinliğin 3 Temel Araştırma Sorusu</h2>
+            <p class="section-sub">Ders kitabındaki 8. Etkinlik yönergesinde verilen üç araştırma sorusunun bilimsel ve müfredata uygun yanıtları:</p>
+          </div>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card">
+            <span class="badge badge-blue" style="margin-bottom:0.65rem;">Soru 1</span>
+            <h3 style="font-size:1.08rem; margin-bottom:0.6rem;">Katılım basamağı organik bileşiğin karbon sayısına mı bağlıdır?</h3>
+            <p style="font-size:0.92rem; color:var(--ink-secondary); margin:0;">
+              <strong>Evet, temel olarak karbon sayısına ve kimyasal yapıya bağlıdır.</strong> 6C glikoz glikolizin başından, 3C gliserol glikolizin ara basamağından, 2C'lu parçalara ayrılan yağ asitleri Asetil-CoA'dan; amino asitler ise deaminasyon sonrası karbon sayılarına göre <strong>3C piruvattan, 2C Asetil-CoA'dan veya 4C–5C Krebs</strong> ara bileşiklerinden solunuma katılır.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-amber" style="margin-bottom:0.65rem;">Soru 2</span>
+            <h3 style="font-size:1.08rem; margin-bottom:0.6rem;">Farklı besinlerin yapı taşları aynı basamaktan katılabilir mi?</h3>
+            <p style="font-size:0.92rem; color:var(--ink-secondary); margin:0;">
+              <strong>Evet, katılabilir!</strong> Örneğin <strong>yağ asitlerinin</strong> 2 karbonlu parçaları ile <strong>2 karbonlu amino asitler</strong> aynı basamaktan (<strong>Asetil-CoA</strong>) solunuma girer. Benzer şekilde glikoz ve gliserolden oluşan piruvat ile <strong>3 karbonlu amino asitler</strong> de <strong>Piruvat</strong> basamağında buluşur.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-rose" style="margin-bottom:0.65rem;">Soru 3</span>
+            <h3 style="font-size:1.08rem; margin-bottom:0.6rem;">Hücresel solunumda kullanılan her besin Krebs döngüsüne girer mi?</h3>
+            <p style="font-size:0.92rem; color:var(--ink-secondary); margin:0;">
+              <strong>Evet (oksijenli solunumda)!</strong> Hangi basamaktan katılırlarsa katılsınlar karbonhidrat, yağ ve protein yapı taşlarının tamamı <strong>Krebs döngüsünden</strong> ve <strong>ETS evresinden</strong> geçer. <em>Dikkat:</em> Glikoliz her besin için ortak değildir (yağ asitleri ve 2C/4C/5C amino asitler glikolize girmez), ama <strong>Krebs ve ETS hepsinde ortaktır</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ÜÇ BESİN GRUBUNUN SOLUNUMA KATILMA YOLLARI -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-teal">Besinlerin Solunuma Katılma Yolları • s. 64–65</span>
+            <h2 class="section-title">3 Besin Grubunun Enerji Eldesi Süreçleri</h2>
+            <p class="section-sub">Polimer besinler (nişasta, trigliserit, protein) önce sindirimle <strong>monomer yapı taşlarına</strong> ayrılır, ardından hücresel solunuma dâhil olur.</p>
+          </div>
+        </div>
+
+        <div style="display:grid; gap:1.75rem;">
+          <!-- 1. KARBONHİDRATLAR -->
+          <article class="card stage-block carb">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+              <div>
+                <span class="badge badge-blue">1. Besin Grubu • Birincil &amp; En Hızlı Enerji Kaynağı</span>
+                <h3 style="font-size:1.55rem; margin:0.45rem 0 0;">Karbonhidratlar (Glikoz — 6C)</h3>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.86rem; background:var(--glycolysis-bg); color:var(--glycolysis); padding:0.5rem 0.9rem; border-radius:12px; font-weight:700;">
+                Giriş: Glikolizin En Başı → Piruvat → Asetil-CoA → Krebs → ETS
+              </div>
+            </div>
+
+            <div class="card-grid-2" style="align-items:start;">
+              <div>
+                <p style="margin-top:0; color:var(--ink-secondary);">
+                  Polisakkarit ve disakkaritler sindirimle 6 karbonlu <strong>glikoz</strong> (ve diğer monosakkaritler) monomerlerine dönüştürülür. Hücrelerin enerji üretiminde <strong>ilk sırada ve en hızlı</strong> kullandığı besin grubudur.
+                </p>
+                <ul style="color:var(--ink-secondary); padding-left:1.2rem; margin-bottom:0;">
+                  <li>Oksijenli solunuma <strong>sitoplazmada glikolizin en başından</strong> katılır.</li>
+                  <li>Glikoliz (Net 2 ATP, 2 NADH) → Piruvat oksidasyonu → Krebs Döngüsü → ETS yolunun <strong>tamamını</strong> izler.</li>
+                  <li>Yapısında azot (N) bulunmadığı için parçalanması sonucu <strong>amonyak (NH<sub>3</sub>) oluşmaz</strong>; yalnızca CO<sub>2</sub> ve H<sub>2</sub>O açığa çıkar.</li>
+                  <li>Oksijensiz solunum ve fermantasyonda da doğrudan yakıt olarak kullanılabilir.</li>
+                </ul>
+              </div>
+
+              <div style="display:grid; gap:1rem;">
+                <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:1rem; text-align:center;">
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--glycolysis); margin-bottom:0.55rem;">KARBONHİDRAT KATILIM YOLU</div>
+                  <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0.5rem; font-weight:700; font-size:0.86rem;">
+                    <span style="background:var(--glycolysis-bg); color:var(--glycolysis); padding:0.35rem 0.65rem; border-radius:9px;">
+                      <span class="carbon-row"><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span></span> Glikoz (6C)
+                    </span>
+                    <span>→</span>
+                    <span style="background:#fff; border:1px solid var(--border-strong); padding:0.35rem 0.65rem; border-radius:9px;">Glikoliz</span>
+                    <span>→</span>
+                    <span style="background:#fff; border:1px solid var(--border-strong); padding:0.35rem 0.65rem; border-radius:9px;">Piruvat</span>
+                    <span>→</span>
+                    <span style="background:#fff; border:1px solid var(--border-strong); padding:0.35rem 0.65rem; border-radius:9px;">Asetil-CoA</span>
+                    <span>→</span>
+                    <span style="background:var(--krebs-bg); color:var(--krebs); padding:0.35rem 0.65rem; border-radius:9px;">Krebs</span>
+                    <span>→</span>
+                    <span style="background:var(--ets-bg); color:var(--ets); padding:0.35rem 0.65rem; border-radius:9px;">ETS</span>
+                  </div>
+                </div>
+
+                <div class="callout callout-blue">
+                  <div class="callout-title" style="color:var(--glycolysis);">Neden İlk Sırada Kullanılır?</div>
+                  <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                    Glikoz molekülleri küçük, suda çözünür ve parçalanması için daha az oksijen gerektirir; bu nedenle özellikle <strong>beyin ve sinir hücreleri</strong> birincil yakıt olarak glikozu tercih eder.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. YAĞLAR -->
+          <article class="card stage-block lipid">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+              <div>
+                <span class="badge badge-amber">2. Besin Grubu • En Yüksek ATP &amp; Metabolik Su Verimi</span>
+                <h3 style="font-size:1.55rem; margin:0.45rem 0 0;">Yağlar (Gliserol &amp; Yağ Asitleri)</h3>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.86rem; background:var(--atp-bg); color:var(--atp); padding:0.5rem 0.9rem; border-radius:12px; font-weight:700;">
+                Gliserol (3C) → Glikoliz Ara Basamağı  |  Yağ Asitleri → 2C Asetil-CoA
+              </div>
+            </div>
+
+            <div class="card-grid-2" style="align-items:start;">
+              <div>
+                <p style="margin-top:0; color:var(--ink-secondary);">
+                  Nötral yağlar (trigliseritler) hidrolizle <strong>gliserol (3C)</strong> ve uzun karbon zincirli <strong>yağ asitlerine</strong> ayrılır. Bu iki yapı taşı solunuma <strong>iki farklı noktadan</strong> katılır:
+                </p>
+                <ul style="color:var(--ink-secondary); padding-left:1.2rem; margin-bottom:0;">
+                  <li><strong>Gliserol (3C):</strong> Glikolizin <strong>ara basamağından</strong> (3 karbonlu ara bileşik — PGAL düzeyinden) tepkimelere girer; ardından piruvat, Asetil-CoA, Krebs ve ETS'den geçer.</li>
+                  <li><strong>Yağ Asitleri:</strong> Glikolize <strong>girmez!</strong> Mitokondride <strong>2 karbonlu parçalara</strong> ayrılır (beta oksidasyon) ve çok sayıda <strong>Asetil-CoA (2C)</strong> oluşturarak doğrudan Krebs döngüsüne katılır.</li>
+                  <li>Birim kütlede en çok <strong>hidrojen (H)</strong> atomu barındırdığından en fazla <strong>NADH, FADH<sub>2</sub>, ATP ve metabolik su (H<sub>2</sub>O)</strong> üretir.</li>
+                  <li>Yıkımı için daha fazla <strong>O<sub>2</sub></strong> gerekir; yapısında azot bulunmadığından <strong>NH<sub>3</sub> açığa çıkmaz</strong>.</li>
+                </ul>
+              </div>
+
+              <div style="display:grid; gap:1rem;">
+                <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:1rem;">
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--atp); margin-bottom:0.55rem; text-align:center;">YAĞLARIN İKİ KOLLU KATILIM YOLU</div>
+                  <div style="display:grid; gap:0.55rem; font-size:0.85rem; font-weight:700;">
+                    <div style="background:#fff; padding:0.6rem 0.8rem; border-radius:10px; border:1px solid var(--atp-border);">
+                      <span class="carbon-row"><span class="c-dot amber"></span><span class="c-dot amber"></span><span class="c-dot amber"></span></span>
+                      <strong>Gliserol (3C)</strong> → Glikoliz Ara Basamağı → Piruvat → Asetil-CoA → Krebs → ETS
+                    </div>
+                    <div style="background:#fffbeb; padding:0.6rem 0.8rem; border-radius:10px; border:1px solid var(--atp-border);">
+                      <span class="carbon-row"><span class="c-dot amber"></span><span class="c-dot amber"></span></span> × n
+                      <strong>Yağ Asitleri</strong> → 2C Parçalanma → <strong>Asetil-CoA</strong> → Krebs → ETS
+                    </div>
+                  </div>
+                </div>
+
+                <div class="callout callout-amber">
+                  <div class="callout-title" style="color:var(--atp);">Önemli Sınav &amp; Etkinlik Notu</div>
+                  <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                    Yağ asitleri glikolize katılmaz; ancak 16–18 karbonlu uzun bir yağ asidi zincirinden <strong>8–9 adet Asetil-CoA</strong> çıktığı için Krebs döngüsü defalarca döner ve dev miktarda ATP üretilir!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. PROTEİNLER -->
+          <article class="card stage-block protein">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+              <div>
+                <span class="badge badge-indigo">3. Besin Grubu • Deaminasyon &amp; Amonyak (NH₃) Çıkışı</span>
+                <h3 style="font-size:1.55rem; margin:0.45rem 0 0;">Proteinler (Amino Asitler — 2C, 3C, 4C–5C)</h3>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.86rem; background:var(--ets-bg); color:var(--ets); padding:0.5rem 0.9rem; border-radius:12px; font-weight:700;">
+                Önce Deaminasyon (-NH₃) → 3C Piruvat / 2C Asetil-CoA / 4C–5C Krebs
+              </div>
+            </div>
+
+            <div class="card-grid-2" style="align-items:start;">
+              <div>
+                <p style="margin-top:0; color:var(--ink-secondary);">
+                  Proteinler hücrede öncelikle <strong>yapıcı, onarıcı ve düzenleyici</strong> (enzim, hormon, yapı proteini) görev üstlendiğinden, enerji eldesinde <strong>en son sırada (uzun süreli açlıkta)</strong> kullanılırlar.
+                </p>
+                <ul style="color:var(--ink-secondary); padding-left:1.2rem; margin-bottom:0;">
+                  <li><strong>Deaminasyon:</strong> Amino asitler hücresel solunuma katılmadan önce yapılarındaki azotlu <strong>amino grupları (-NH<sub>2</sub>) koparılır</strong>. Bu olay sonucunda atık olarak <strong>Amonyak (NH<sub>3</sub>)</strong> açığa çıkar!</li>
+                  <li><strong>Karbon Sayısına Göre 3 Farklı Giriş Noktası:</strong>
+                    <ul style="margin-top:0.3rem; padding-left:1.1rem;">
+                      <li><strong>3 karbonlu amino asitler</strong> → <strong>Piruvat</strong> basamağından,</li>
+                      <li><strong>2 karbonlu amino asitler</strong> → <strong>Asetil-CoA</strong> basamağından,</li>
+                      <li><strong>4 veya 5 karbonlu amino asitler</strong> → doğrudan <strong>Krebs Döngüsü</strong> ara bileşiklerinden katılır.</li>
+                    </ul>
+                  </li>
+                  <li>Ardından tüm karbon iskeletleri <strong>Krebs + ETS</strong> aşamalarını tamamlayarak ATP, CO<sub>2</sub> ve H<sub>2</sub>O üretir.</li>
+                </ul>
+              </div>
+
+              <div style="display:grid; gap:1rem;">
+                <div style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:1rem;">
+                  <div style="font-size:0.78rem; font-weight:700; color:var(--ets); margin-bottom:0.55rem; text-align:center;">AMİNO ASİTLERİN KARBON SAYISINA GÖRE GİRİŞİ</div>
+                  <div style="display:grid; gap:0.45rem; font-size:0.84rem; font-weight:700;">
+                    <div style="background:#ffe4e6; color:#9f1239; padding:0.5rem 0.75rem; border-radius:10px; text-align:center;">
+                      ⚠️ 1. Adım: <strong>Deaminasyon</strong> → Amino grubu ayrılır → <strong>NH<sub>3</sub> (Amonyak)</strong>
+                    </div>
+                    <div style="background:#fff; padding:0.5rem 0.75rem; border-radius:10px; border:1px solid var(--ets-border);">
+                      <span class="carbon-row"><span class="c-dot indigo"></span><span class="c-dot indigo"></span><span class="c-dot indigo"></span></span> <strong>3C Amino Asit</strong> → Piruvat basamağı
+                    </div>
+                    <div style="background:#fff; padding:0.5rem 0.75rem; border-radius:10px; border:1px solid var(--ets-border);">
+                      <span class="carbon-row"><span class="c-dot indigo"></span><span class="c-dot indigo"></span></span> <strong>2C Amino Asit</strong> → Asetil-CoA basamağı
+                    </div>
+                    <div style="background:#fff; padding:0.5rem 0.75rem; border-radius:10px; border:1px solid var(--ets-border);">
+                      <span class="carbon-row"><span class="c-dot indigo"></span><span class="c-dot indigo"></span><span class="c-dot indigo"></span><span class="c-dot indigo"></span></span> <strong>4C–5C Amino Asit</strong> → Doğrudan Krebs Döngüsü
+                    </div>
+                  </div>
+                </div>
+
+                <div class="callout" style="background:#eef2ff; border-color:var(--ets-border); border-left-color:var(--ets);">
+                  <div class="callout-title" style="color:var(--ets);">Proteinleri Diğerlerinden Ayıran En Net İşaret</div>
+                  <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                    Bir hücresel solunum tepkimesinde CO<sub>2</sub> ve H<sub>2</sub>O'nun yanında <strong>amonyak (NH<sub>3</sub>)</strong> da açığa çıkıyorsa, solunumda kesinlikle <strong>amino asit (protein)</strong> kullanılmıştır!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SAYFA 64 ETKİNLİK TABLOSU: BENZERLİKLER VE FARKLILIKLAR -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-amber">8. Etkinlik • 3. Basamak Tablosu (s. 64)</span>
+            <h2 class="section-title">Farklı Besin Gruplarının Benzerlik ve Farklılıkları</h2>
+            <p class="section-sub">Ders kitabının 64. sayfasındaki karşılaştırma tablosunun eksiksiz özeti:</p>
+          </div>
+        </div>
+
+        <div class="bio-table-wrap">
+          <table class="bio-table">
+            <thead>
+              <tr>
+                <th>Besin Grubu (Yapı Taşı)</th>
+                <th>Solunuma Katıldığı Basamak</th>
+                <th>Benzerlikler (Ortak Yönler)</th>
+                <th>Farklılıklar &amp; Özgün Özellikler</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--glycolysis);">Karbonhidratlar</strong><br /><span style="font-size:0.82rem; color:var(--ink-muted);">(Glikoz — 6C)</span></td>
+                <td><strong>Glikolizin en başından</strong> (sitoplazmada)</td>
+                <td>
+                  • Oksijenli solunumda <strong>ATP, CO<sub>2</sub> ve H<sub>2</sub>O</strong> oluşur.<br />
+                  • <strong>NADH ve FADH<sub>2</sub></strong> üretilir.<br />
+                  • <strong>Krebs döngüsü ve ETS</strong> basamaklarından geçer.
+                </td>
+                <td>
+                  • <strong>Birincil ve en hızlı</strong> enerji kaynağıdır.<br />
+                  • Solunumun tüm evrelerinden eksiksiz geçer.<br />
+                  • Parçalanması sonucu <strong>azotlu atık (NH<sub>3</sub>) oluşmaz</strong>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--atp);">Yağlar</strong><br /><span style="font-size:0.82rem; color:var(--ink-muted);">(Gliserol 3C &amp; Yağ Asitleri)</span></td>
+                <td><strong>Gliserol:</strong> Glikoliz ara basamağından (3C)<br /><strong>Yağ asitleri:</strong> 2C parçalara ayrılarak <strong>Asetil-CoA</strong>'dan</td>
+                <td>
+                  • Oksijenli solunumda <strong>ATP, CO<sub>2</sub> ve H<sub>2</sub>O</strong> oluşur.<br />
+                  • <strong>NADH ve FADH<sub>2</sub></strong> üretilir.<br />
+                  • <strong>Krebs döngüsü ve ETS</strong> basamakları ortaktır.
+                </td>
+                <td>
+                  • Yağ asitleri glikolize girmez; 2C Asetil-CoA'ya ayrılır.<br />
+                  • Birim kütlede en çok H içerir → <strong>en fazla ATP ve metabolik su</strong> üretir; daha çok O<sub>2</sub> harcar.<br />
+                  • 2. sırada kullanılır; <strong>NH<sub>3</sub> oluşmaz</strong>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--ets);">Proteinler</strong><br /><span style="font-size:0.82rem; color:var(--ink-muted);">(Amino Asitler — 2C, 3C, 4C–5C)</span></td>
+                <td>Karbon sayısına göre:<br /><strong>3C → Piruvat</strong><br /><strong>2C → Asetil-CoA</strong><br /><strong>4C–5C → Krebs Döngüsü</strong></td>
+                <td>
+                  • Oksijenli solunumda <strong>ATP, CO<sub>2</sub> ve H<sub>2</sub>O</strong> oluşur.<br />
+                  • <strong>NADH ve FADH<sub>2</sub></strong> üretilir.<br />
+                  • <strong>Krebs döngüsü ve ETS</strong> basamaklarından geçer.
+                </td>
+                <td>
+                  • Solunumdan önce amino grubu koparılır (<strong>deaminasyon</strong>) → atık olarak <strong>Amonyak (NH<sub>3</sub>)</strong> açığa çıkar.<br />
+                  • Yapıcı-onarıcı olduğundan enerji için <strong>en son (3. sırada)</strong> kullanılır.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAYFA 64-65 YAPILANDIRILMIŞ GRİD ETKİNLİĞİ -->
+    <section class="section" id="yapilandirilmis-grid">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-blue">8. Etkinlik • Değerlendirme (s. 64–65)</span>
+            <h2 class="section-title">İnteraktif Yapılandırılmış Grid</h2>
+            <p class="section-sub">Aşağıdaki 12 numaralı kutucuğu inceleyin ve her soru için doğru kutucuk numaralarına tıklayarak yanıtlarınızı kontrol edin. (Aynı numarayı birden fazla soruda kullanabilirsiniz.)</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sgrid-board" aria-label="Yapılandırılmış grid kutucukları">
+            <div class="sgrid-tile"><span class="sgrid-num">1</span><span>Glikoliz</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">2</span><span>Gliserol (3C)</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">3</span><span>Yağ asitleri</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">4</span><span>Asetil-CoA</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">5</span><span>2 karbonlu amino asitler</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">6</span><span>Krebs döngüsü</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">7</span><span>Deaminasyon (NH<sub>3</sub> çıkışı)</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">8</span><span>ETS evresi</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">9</span><span>3 karbonlu amino asitler</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">10</span><span>Glikoz (6C)</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">11</span><span>4–5 karbonlu amino asitler</span></div>
+            <div class="sgrid-tile"><span class="sgrid-num">12</span><span>Piruvat</span></div>
+          </div>
+
+          <div class="sgrid-question-list" id="structured-grid-questions"></div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem; margin-top:1.25rem;">
+            <button class="btn btn-primary btn-sm" id="check-sgrid-btn">✓ Grid Cevaplarını Kontrol Et</button>
+            <button class="btn btn-secondary btn-sm" id="reset-sgrid-btn">↺ Temizle</button>
+            <div id="sgrid-feedback" style="font-size:0.94rem; font-weight:700;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KONTROL NOKTASI QUİZ -->
+    <section class="section section-alt" id="kontrol-noktasi">
+      <div class="container" style="max-width:820px;">
+        <div class="section-header" style="justify-content:center; text-align:center;">
+          <div>
+            <span class="badge badge-teal">Kontrol Noktası • Kendini Dene</span>
+            <h2 class="section-title">Farklı Besin Grupları Bilgi Ölçer</h2>
+            <p class="section-sub" style="margin-inline:auto;">MEB 10. sınıf 8. Etkinlik kazanımlarından hazırlanan 8 soruluk açıklamalı tekrar testi.</p>
+          </div>
+        </div>
+        <div class="quiz-card" id="quiz-container" data-quiz="besin"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span>© 2026 BioLab 10 • Elif Baysal, Ecem Kerpiçdöken, Alp Kağan İşler, Nida Saka</span>
+      <a href="besin-simulasyon.html" style="color:#5eead4; font-weight:700;">Sıradaki Modül: Canlı Simülasyon →</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

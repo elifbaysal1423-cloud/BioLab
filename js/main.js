@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTeamSection();
   renderAssignmentsArchive();
   initMitochondriaActivity();
+  initStructuredGridActivity();
   initQuiz();
 });
 
@@ -127,12 +128,110 @@ function initMitochondriaActivity() {
   }
 }
 
-/* Kontrol Noktası — 8 Soruluk İnteraktif Quiz */
+/* Sayfa 64–65 — 8. Etkinlik İnteraktif Yapılandırılmış Grid */
+function initStructuredGridActivity() {
+  const container = document.getElementById("structured-grid-questions");
+  const checkBtn = document.getElementById("check-sgrid-btn");
+  const resetBtn = document.getElementById("reset-sgrid-btn");
+  const feedback = document.getElementById("sgrid-feedback");
+  if (!container || !window.BIOLAB_DATA?.besinStructuredGridQuestions) return;
+
+  const items = window.BIOLAB_DATA.besinStructuredGridQuestions;
+  const selections = items.map(() => new Set());
+
+  container.innerHTML = items
+    .map(
+      (item, qIdx) => `
+      <div class="sgrid-q-row" data-qidx="${qIdx}">
+        <div style="font-weight:700; font-size:0.95rem; color:var(--ink);">${item.label}</div>
+        <div class="sgrid-chips">
+          ${Array.from({ length: 12 }, (_, i) => i + 1)
+            .map(
+              (num) =>
+                `<button type="button" class="sgrid-chip" data-qidx="${qIdx}" data-num="${num}">${num}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="sgrid-q-note" id="sgrid-note-${qIdx}"></div>
+      </div>
+    `
+    )
+    .join("");
+
+  container.querySelectorAll(".sgrid-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const qIdx = Number(chip.dataset.qidx);
+      const num = Number(chip.dataset.num);
+      if (selections[qIdx].has(num)) {
+        selections[qIdx].delete(num);
+        chip.classList.remove("selected");
+      } else {
+        selections[qIdx].add(num);
+        chip.classList.add("selected");
+      }
+    });
+  });
+
+  checkBtn?.addEventListener("click", () => {
+    let correctCount = 0;
+    items.forEach((item, qIdx) => {
+      const row = container.querySelector(`.sgrid-q-row[data-qidx="${qIdx}"]`);
+      const note = document.getElementById(`sgrid-note-${qIdx}`);
+      const chosen = Array.from(selections[qIdx]).sort((a, b) => a - b);
+      const expected = [...item.answers].sort((a, b) => a - b);
+      const isMatch =
+        chosen.length === expected.length &&
+        chosen.every((val, idx) => val === expected[idx]);
+
+      row.classList.remove("ok", "bad");
+      if (isMatch) {
+        correctCount++;
+        row.classList.add("ok");
+        note.innerHTML = `<span style="color:#059669;">✓ Doğru! (${expected.join(", ")}) — ${item.hint}</span>`;
+      } else {
+        row.classList.add("bad");
+        note.innerHTML = `<span style="color:#be123c;">✕ Doğru kutucuklar: <strong>${expected.join(", ")}</strong> — ${item.hint}</span>`;
+      }
+    });
+
+    if (feedback) {
+      if (correctCount === items.length) {
+        feedback.innerHTML = `<span style="color:#059669;">🎉 Harika! ${correctCount}/${items.length} tam puan — Yapılandırılmış Grid'i eksiksiz çözdün!</span>`;
+      } else {
+        feedback.innerHTML = `<span style="color:#d97706;">${correctCount}/${items.length} doğru. Kırmızı işaretli satırların açıklamalarına göz atıp tekrar deneyebilirsin.</span>`;
+      }
+    }
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    selections.forEach((s) => s.clear());
+    container.querySelectorAll(".sgrid-chip").forEach((c) => c.classList.remove("selected"));
+    container.querySelectorAll(".sgrid-q-row").forEach((r) => r.classList.remove("ok", "bad"));
+    items.forEach((_, qIdx) => {
+      const note = document.getElementById(`sgrid-note-${qIdx}`);
+      if (note) note.textContent = "";
+    });
+    if (feedback) feedback.textContent = "";
+  });
+}
+
+/* Kontrol Noktası — 8 Soruluk İnteraktif Quiz (Ödev 01 & Ödev 02 destekli) */
 function initQuiz() {
   const quizContainer = document.getElementById("quiz-container");
   if (!quizContainer || !window.BIOLAB_DATA) return;
 
-  const questions = window.BIOLAB_DATA.quizQuestions;
+  const isBesin = quizContainer.dataset.quiz === "besin";
+  const questions = isBesin
+    ? window.BIOLAB_DATA.besinQuizQuestions
+    : window.BIOLAB_DATA.quizQuestions;
+  const simLink = isBesin ? "besin-simulasyon.html" : "simulasyon.html";
+  const successMsg = isBesin
+    ? "Harika! Farklı besin gruplarından enerji eldesi ve 8. Etkinlik kazanımlarına tamamen hakimsin."
+    : "Harika! 10. sınıf yeni müfredatındaki 3 evreli oksijenli solunum kazanımlarına tamamen hakimsin.";
+  const retryMsg = isBesin
+    ? "Güzel bir deneme! Yukarıdaki besin katılım yolları tablosuna veya canlı simülasyona göz atıp tekrar deneyebilirsin."
+    : "Güzel bir deneme! Yukarıdaki 3 evre özetine veya interaktif simülasyona göz atıp tekrar deneyebilirsin.";
+
   let currentIndex = 0;
   let score = 0;
   let answered = false;
@@ -145,15 +244,11 @@ function initQuiz() {
           <span class="badge badge-teal" style="margin-bottom:0.75rem;">Kontrol Noktası Tamamlandı</span>
           <h3 style="font-size:1.75rem; margin-bottom:0.5rem;">Skorun: ${score} / ${questions.length} (%${percent})</h3>
           <p style="color:var(--ink-secondary); max-width:48ch; margin:0 auto 1.5rem;">
-            ${
-              percent >= 75
-                ? "Harika! 10. sınıf yeni müfredatındaki 3 evreli oksijenli solunum kazanımlarına tamamen hakimsin."
-                : "Güzel bir deneme! Yukarıdaki 3 evre özetine veya interaktif simülasyona göz atıp tekrar deneyebilirsin."
-            }
+            ${percent >= 75 ? successMsg : retryMsg}
           </p>
           <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
             <button class="btn btn-primary" id="quiz-restart">Testi Tekrar Çöz</button>
-            <a class="btn btn-secondary" href="simulasyon.html">Simülasyona Git</a>
+            <a class="btn btn-secondary" href="${simLink}">Simülasyona Git</a>
           </div>
         </div>
       `;

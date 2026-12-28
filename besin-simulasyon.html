@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canlı Simülasyon: Farklı Besin Gruplarından Enerji Eldesi — BioLab 10</title>
+  <meta name="description" content="Karbonhidrat, yağ (gliserol ve yağ asitleri) ve proteinlerin (amino asitler) oksijenli solunuma katılma yollarını adım adım karşılaştıran etkileşimli simülasyon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/simulation.css" />
+  <style>
+    .nutrient-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .nutrient-pill {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nutrient-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .nutrient-pill.active[data-nutrient="all"] { background: #0f9d8a; border-color: #14b8a6; color: #fff; }
+    .nutrient-pill.active[data-nutrient="carb"] { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .nutrient-pill.active[data-nutrient="glycerol"] { background: #d97706; border-color: #fbbf24; color: #fff; }
+    .nutrient-pill.active[data-nutrient="fatty"] { background: #ea580c; border-color: #fb923c; color: #fff; }
+    .nutrient-pill.active[data-nutrient="protein"] { background: #6366f1; border-color: #818cf8; color: #fff; }
+
+    .step-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .step-chip {
+      background: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 0.34rem 0.68rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .step-chip.active {
+      background: rgba(20, 184, 166, 0.22);
+      border-color: #14b8a6;
+      color: #5eead4;
+    }
+    .counter-val.sm {
+      font-size: 0.94rem;
+      line-height: 1.3;
+    }
+    .nh3-alert-pill {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 0.82rem;
+    }
+    .nh3-safe-pill {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: #d5f6ee;
+      color: #0a6358;
+      font-size: 0.82rem;
+    }
+    .krebs-hub-spinner {
+      transform-origin: 735px 256px;
+      animation: spinSlow 9s linear infinite;
+    }
+    .anim-paused .krebs-hub-spinner {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-22 12 12)" />
+            <path d="M6.5 13.5c1.5-2 3-1 4-3s2.5-1 3.5-2.5 2 1 3.5-1" />
+          </svg>
+        </span>
+        <span>
+          BioLab 10
+          <span class="brand-sub">İnteraktif Biyoloji Laboratuvarı</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="odevler.html" class="active">Yapılan Ödevler</a></li>
+          <li><a href="index.html#ekip">Ekibimiz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ödev İçi Sekme Çubuğu -->
+  <div class="topic-subnav">
+    <div class="container topic-subnav-inner">
+      <div class="topic-breadcrumb">
+        <a href="odevler.html">← Yapılan Ödevler</a>
+        <span>/</span>
+        <span>Farklı Besin Gruplarından Enerji Eldesi (Ödev 02)</span>
+      </div>
+      <div class="topic-tabs">
+        <a href="besin-gruplari.html" class="topic-tab">🧬 Konu Rehberi</a>
+        <a href="besin-simulasyon.html" class="topic-tab active">⚡ Simülasyon</a>
+        <a href="besin-sunum.html" class="topic-tab">🖥️ Ders Sunumu</a>
+        <a href="besin-brosur.html" class="topic-tab">📄 A4 Broşür</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="sim-shell">
+    <div class="container">
+      <div class="sim-top-bar">
+        <div>
+          <span class="badge badge-teal">Canlı Laboratuvar • MEB 10. Sınıf 8. Etkinlik (s. 63–65)</span>
+          <h1 style="font-size:clamp(1.6rem, 2.8vw, 2.2rem); margin:0.35rem 0 0;">Besinlerin Solunuma Katılma Yolları Simülasyonu</h1>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <a href="besin-sunum.html" class="btn btn-secondary btn-sm">🖥️ Sunum Modu</a>
+          <a href="besin-brosur.html" class="btn btn-secondary btn-sm">📄 Broşür</a>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <!-- SOL: İnteraktif Metabolik Kavşak Sahnesi -->
+        <section class="sim-stage-card" aria-label="Besinlerin hücresel solunuma katılma sahnesi">
+          <div class="sim-stage-header">
+            <div class="nutrient-pills" role="tablist" aria-label="Besin grubu seçimi">
+              <button class="nutrient-pill active" data-nutrient="all">🌐 Tümü (Karşılaştır)</button>
+              <button class="nutrient-pill" data-nutrient="carb">🍞 Karbonhidrat (Glikoz)</button>
+              <button class="nutrient-pill" data-nutrient="glycerol">🫒 Yağ: Gliserol (3C)</button>
+              <button class="nutrient-pill" data-nutrient="fatty">🔥 Yağ: Yağ Asidi (2C)</button>
+              <button class="nutrient-pill" data-nutrient="protein">🥩 Protein (Amino Asit)</button>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:#94a3b8;">Bölgelere tıklayın</span>
+          </div>
+
+          <!-- CANLI SVG SAHNE: 3 BESİN GRUBU → METABOLİK KAVŞAK → KREBS & ETS -->
+          <div class="sim-canvas-wrap">
+            <svg id="besin-svg" class="sim-svg anim-paused" viewBox="0 0 960 510" role="img" aria-label="Karbonhidrat, yağ ve proteinlerin oksijenli solunuma katılma yolları diyagramı">
+              <defs>
+                <linearGradient id="bgCyto2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0c2640" />
+                  <stop offset="100%" stop-color="#091a2e" />
+                </linearGradient>
+                <linearGradient id="bgMito2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#291d14" />
+                  <stop offset="100%" stop-color="#19162b" />
+                </linearGradient>
+                <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+
+              <!-- ARKA PLAN BÖLMELERİ: BESİN GİRİŞİ | SİTOPLAZMA | MİTOKONDRİ -->
+              <rect x="14" y="18" width="212" height="474" rx="22" fill="rgba(15,23,42,0.72)" stroke="#334155" stroke-width="1.5" />
+              <text x="120" y="42" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="800" font-family="Space Grotesk, sans-serif">BESİN YAPI TAŞLARI</text>
+
+              <rect x="242" y="18" width="222" height="474" rx="22" fill="url(#bgCyto2)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" />
+              <text x="353" y="42" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800" font-family="Space Grotesk, sans-serif">SİTOPLAZMA (GLİKOLİZ)</text>
+
+              <rect x="480" y="18" width="466" height="474" rx="46" fill="url(#bgMito2)" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2.5" />
+              <text x="713" y="42" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="800" font-family="Space Grotesk, sans-serif">MİTOKONDRİ (ORTAK ENERJİ KAVŞAĞI: MATRİKS &amp; KRİSTA)</text>
+
+              <!-- ===== SOL: 3 BESİN GRUBU KUTULARI ===== -->
+              <!-- 1. KARBONHİDRATLAR (GLİKOZ 6C) -->
+              <g id="node-carb" class="clickable-zone zone-active" data-inspect="carb">
+                <rect x="28" y="64" width="184" height="82" rx="16" fill="rgba(2,132,199,0.22)" stroke="#38bdf8" stroke-width="2" />
+                <text x="120" y="88" text-anchor="middle" fill="#7dd3fc" font-size="11.5" font-weight="800">KARBONHİDRATLAR</text>
+                <text x="120" y="108" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Glikoz (6C)</text>
+                <circle cx="70" cy="126" r="5" fill="#38bdf8" /><circle cx="90" cy="126" r="5" fill="#38bdf8" />
+                <circle cx="110" cy="126" r="5" fill="#38bdf8" /><circle cx="130" cy="126" r="5" fill="#38bdf8" />
+                <circle cx="150" cy="126" r="5" fill="#38bdf8" /><circle cx="170" cy="126" r="5" fill="#38bdf8" />
+              </g>
+
+              <!-- 2a. YAĞLAR: GLİSEROL (3C) -->
+              <g id="node-glycerol" class="clickable-zone zone-active" data-inspect="glycerol">
+                <rect x="28" y="164" width="184" height="72" rx="16" fill="rgba(217,119,6,0.22)" stroke="#fbbf24" stroke-width="2" />
+                <text x="120" y="186" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">YAĞLAR (1. KOL)</text>
+                <text x="120" y="205" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Gliserol (3C)</text>
+                <circle cx="100" cy="222" r="5" fill="#fbbf24" /><circle cx="120" cy="222" r="5" fill="#fbbf24" /><circle cx="140" cy="222" r="5" fill="#fbbf24" />
+              </g>
+
+              <!-- 2b. YAĞLAR: YAĞ ASİTLERİ (2C×n) -->
+              <g id="node-fatty" class="clickable-zone zone-active" data-inspect="fatty">
+                <rect x="28" y="250" width="184" height="78" rx="16" fill="rgba(234,88,12,0.24)" stroke="#fb923c" stroke-width="2" />
+                <text x="120" y="272" text-anchor="middle" fill="#fed7aa" font-size="11" font-weight="800">YAĞLAR (2. KOL)</text>
+                <text x="120" y="291" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Yağ Asitleri (2C × n)</text>
+                <text x="120" y="311" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="700">Glikolize girmez • En yüksek ATP!</text>
+              </g>
+
+              <!-- 3. PROTEİNLER: AMİNO ASİTLER -->
+              <g id="node-protein" class="clickable-zone zone-active" data-inspect="protein">
+                <rect x="28" y="346" width="184" height="128" rx="16" fill="rgba(99,102,241,0.24)" stroke="#818cf8" stroke-width="2" />
+                <text x="120" y="368" text-anchor="middle" fill="#c7d2fe" font-size="11.5" font-weight="800">PROTEİNLER</text>
+                <text x="120" y="388" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Amino Asitler</text>
+                <text x="120" y="406" text-anchor="middle" fill="#a5b4fc" font-size="10" font-weight="700">3C • 2C • 4C–5C</text>
+
+                <!-- Deaminasyon (NH3) Rozeti -->
+                <g id="badge-deamination" data-inspect="deamination" class="clickable-zone">
+                  <rect x="42" y="418" width="156" height="42" rx="10" fill="rgba(225,29,72,0.34)" stroke="#fb7185" stroke-width="1.5" />
+                  <text x="120" y="436" text-anchor="middle" fill="#ffe4e6" font-size="10.5" font-weight="800">⚠️ Deaminasyon</text>
+                  <text x="120" y="451" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="800">Atık: Amonyak (NH₃) ↑</text>
+                </g>
+              </g>
+
+              <!-- ===== ORTA: SİTOPLAZMA / GLİKOLİZ KUTULARI ===== -->
+              <!-- Glikoliz Başı -->
+              <g id="stage-gly-start" class="clickable-zone zone-active" data-inspect="glycolysis">
+                <rect x="268" y="72" width="170" height="70" rx="15" fill="rgba(14,165,233,0.2)" stroke="#38bdf8" stroke-width="2" />
+                <text x="353" y="96" text-anchor="middle" fill="#e0f2fe" font-size="12.5" font-weight="800">Glikoliz (Başlangıç)</text>
+                <text x="353" y="114" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">6C → Ara Basamak</text>
+                <text x="353" y="131" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">2 ATP harcanır</text>
+              </g>
+
+              <!-- Glikoliz 3C Ara Basamak (PGAL) -->
+              <g id="stage-gly-mid" class="clickable-zone zone-active" data-inspect="glycolysis-mid">
+                <rect x="268" y="168" width="170" height="64" rx="15" fill="rgba(20,184,166,0.2)" stroke="#2dd4bf" stroke-width="2" />
+                <text x="353" y="193" text-anchor="middle" fill="#ccfbf1" font-size="12" font-weight="800">Glikoliz Ara Basamağı</text>
+                <text x="353" y="212" text-anchor="middle" fill="#99f6e4" font-size="10.5" font-weight="700">3C Ara Bileşik (PGAL)</text>
+              </g>
+
+              <!-- Piruvat (3C) -->
+              <g id="stage-pyruvate" class="clickable-zone zone-active" data-inspect="pyruvate">
+                <rect x="268" y="264" width="170" height="66" rx="15" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />
+                <text x="353" y="290" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Piruvat (3C)</text>
+                <text x="353" y="309" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="700">+ATP, +NADH çıkışı</text>
+              </g>
+
+              <!-- ===== SAĞ: MİTOKONDRİ (ASETİL-CoA → KREBS → ETS) ===== -->
+              <!-- Asetil-CoA (2C) -->
+              <g id="stage-acetyl" class="clickable-zone zone-active" data-inspect="acetyl">
+                <rect x="502" y="200" width="128" height="110" rx="16" fill="rgba(234,88,12,0.24)" stroke="#fb923c" stroke-width="2" />
+                <text x="566" y="226" text-anchor="middle" fill="#fed7aa" font-size="11" font-weight="800">ORTAK GEÇİŞ</text>
+                <text x="566" y="250" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="800">Asetil-CoA</text>
+                <text x="566" y="270" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">(2 Karbonlu)</text>
+                <text x="566" y="294" text-anchor="middle" fill="#fda4af" font-size="9.5" font-weight="700">CO₂ + NADH</text>
+              </g>
+
+              <!-- Krebs Döngüsü (Ortak Kavşak) -->
+              <g id="stage-krebs" class="clickable-zone zone-active" data-inspect="krebs">
+                <g class="krebs-hub-spinner">
+                  <circle cx="735" cy="256" r="68" fill="none" stroke="#e11d48" stroke-width="6.5" stroke-dasharray="118 22" />
+                  <circle cx="735" cy="188" r="7.5" fill="#fb7185" />
+                  <circle cx="803" cy="256" r="7.5" fill="#f43f5e" />
+                  <circle cx="735" cy="324" r="7.5" fill="#fda4af" />
+                  <circle cx="667" cy="256" r="7.5" fill="#e11d48" />
+                </g>
+                <circle cx="735" cy="256" r="52" fill="rgba(159,18,57,0.42)" stroke="#fb7185" stroke-opacity="0.6" />
+                <text x="735" y="246" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="Space Grotesk, sans-serif">KREBS</text>
+                <text x="735" y="263" text-anchor="middle" fill="#fecdd3" font-size="10.5" font-weight="700">DÖNGÜSÜ</text>
+                <text x="735" y="279" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800">TÜM BESİNLER ORTAK</text>
+
+                <!-- Krebs Çıktı Etiketi -->
+                <rect x="670" y="138" width="130" height="32" rx="10" fill="rgba(225,29,72,0.28)" stroke="#fb7185" />
+                <text x="735" y="158" text-anchor="middle" fill="#ffe4e6" font-size="10.5" font-weight="800">CO₂ + NADH + FADH₂ + ATP</text>
+              </g>
+
+              <!-- ETS Evresi (Krista) -->
+              <g id="stage-ets" class="clickable-zone zone-active" data-inspect="ets">
+                <rect x="826" y="138" width="104" height="236" rx="18" fill="rgba(79,70,229,0.26)" stroke="#818cf8" stroke-width="2" />
+                <text x="878" y="164" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="800" font-family="Space Grotesk, sans-serif">ETS</text>
+                <text x="878" y="182" text-anchor="middle" fill="#a5b4fc" font-size="9.5" font-weight="700">KRİSTA</text>
+
+                <rect x="840" y="198" width="76" height="16" rx="5" fill="#6366f1" />
+                <rect x="840" y="220" width="76" height="16" rx="5" fill="#4f46e5" />
+                <rect x="840" y="242" width="76" height="16" rx="5" fill="#0ea5e9" />
+                <rect x="840" y="264" width="76" height="16" rx="5" fill="#0f9d8a" />
+
+                <g filter="url(#glowGold)">
+                  <rect x="836" y="294" width="84" height="36" rx="10" fill="#f59e0b" />
+                  <text x="878" y="311" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">⚡ ATP</text>
+                  <text x="878" y="324" text-anchor="middle" fill="#451a03" font-size="9" font-weight="800">+ Isı</text>
+                </g>
+
+                <text x="878" y="352" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="800">O₂ → H₂O</text>
+              </g>
+
+              <!-- ===== AKIŞ OKLARI (HER BESİN YOLU AYRI GRUP) ===== -->
+              <!-- Karbonhidrat Akış Yolu -->
+              <g id="path-carb" class="zone-active">
+                <path d="M212 105 L264 105" stroke="#38bdf8" stroke-width="3.5" class="anim-dash" fill="none" />
+                <polygon points="260,99 270,105 260,111" fill="#38bdf8" />
+                <path d="M353 142 L353 166" stroke="#38bdf8" stroke-width="3.5" class="anim-dash" fill="none" />
+                <path d="M353 232 L353 262" stroke="#38bdf8" stroke-width="3.5" class="anim-dash" fill="none" />
+                <path d="M438 286 L474 286 L474 240 L500 240" stroke="#38bdf8" stroke-width="3" class="anim-dash" fill="none" />
+                <polygon points="495,235 504,240 495,245" fill="#38bdf8" />
+              </g>
+
+              <!-- Gliserol Akış Yolu (3C → Glikoliz Ara Basamağı) -->
+              <g id="path-glycerol" class="zone-active">
+                <path d="M212 200 L264 200" stroke="#fbbf24" stroke-width="3.5" class="anim-dash" fill="none" />
+                <polygon points="260,194 270,200 260,206" fill="#fbbf24" />
+                <path d="M366 232 L366 262" stroke="#fbbf24" stroke-width="2.5" class="anim-dash" fill="none" />
+              </g>
+
+              <!-- Yağ Asidi Akış Yolu (Glikolizi ATLAR → Doğrudan Asetil-CoA) -->
+              <g id="path-fatty" class="zone-active">
+                <path d="M212 290 L232 290 L232 356 L546 356 L546 312" stroke="#fb923c" stroke-width="3.5" class="anim-dash" fill="none" />
+                <polygon points="540,316 546,306 552,316" fill="#fb923c" />
+                <rect x="292" y="344" width="186" height="22" rx="8" fill="#7c2d12" stroke="#fb923c" />
+                <text x="385" y="359" text-anchor="middle" fill="#ffedd5" font-size="9.5" font-weight="800">Yağ Asidi → 2C Asetil-CoA (Glikoliz YOK)</text>
+              </g>
+
+              <!-- Amino Asit 3C → Piruvat -->
+              <g id="path-aa3" class="zone-active">
+                <path d="M212 384 L318 384 L318 332" stroke="#818cf8" stroke-width="3" class="anim-dash" fill="none" />
+                <polygon points="313,336 318,326 323,336" fill="#818cf8" />
+                <rect x="224" y="373" width="84" height="20" rx="6" fill="#312e81" />
+                <text x="266" y="387" text-anchor="middle" fill="#e0e7ff" font-size="9" font-weight="800">3C → Piruvat</text>
+              </g>
+
+              <!-- Amino Asit 2C → Asetil-CoA -->
+              <g id="path-aa2" class="zone-active">
+                <path d="M212 414 L584 414 L584 312" stroke="#a78bfa" stroke-width="3" class="anim-dash" fill="none" />
+                <polygon points="579,316 584,306 589,316" fill="#a78bfa" />
+                <rect x="372" y="403" width="108" height="20" rx="6" fill="#4c1d95" />
+                <text x="426" y="417" text-anchor="middle" fill="#ede9fe" font-size="9" font-weight="800">2C → Asetil-CoA</text>
+              </g>
+
+              <!-- Amino Asit 4C-5C → Doğrudan Krebs -->
+              <g id="path-aa45" class="zone-active">
+                <path d="M212 446 L735 446 L735 328" stroke="#c084fc" stroke-width="3" class="anim-dash" fill="none" />
+                <polygon points="730,332 735,322 740,332" fill="#c084fc" />
+                <rect x="524" y="435" width="128" height="20" rx="6" fill="#581c87" />
+                <text x="588" y="449" text-anchor="middle" fill="#f3e8ff" font-size="9" font-weight="800">4C–5C → Doğrudan Krebs</text>
+              </g>
+
+              <!-- Ortak Mitokondri Akışı: Asetil-CoA → Krebs → ETS -->
+              <g id="path-common" class="zone-active">
+                <path d="M630 256 L664 256" stroke="#fb7185" stroke-width="4" class="anim-dash" fill="none" />
+                <polygon points="659,250 669,256 659,262" fill="#fb7185" />
+                <path d="M803 256 L824 256" stroke="#2dd4bf" stroke-width="4" class="anim-dash" fill="none" />
+                <polygon points="819,250 829,256 819,262" fill="#2dd4bf" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Adım Seçim Çubuğu -->
+          <div class="step-strip" role="tablist" aria-label="Simülasyon adımları">
+            <button class="step-chip active" data-step="0">0. Genel Bakış</button>
+            <button class="step-chip" data-step="1">1. Sindirim / Hazırlık</button>
+            <button class="step-chip" data-step="2">2. Solunuma Katılım</button>
+            <button class="step-chip" data-step="3">3. Ortak Krebs Döngüsü</button>
+            <button class="step-chip" data-step="4">4. ETS &amp; Enerji Sonucu</button>
+          </div>
+
+          <!-- Oynatma Kontrolleri -->
+          <div class="sim-playback-bar">
+            <div class="playback-group">
+              <button class="sim-btn sim-btn-play" id="btn-play">▶ Oynat</button>
+              <button class="sim-btn" id="btn-prev">← Önceki</button>
+              <button class="sim-btn" id="btn-next">Sonraki →</button>
+              <button class="sim-btn" id="btn-reset">↺ Sıfırla</button>
+            </div>
+            <div class="playback-group">
+              <span style="font-size:0.78rem; color:#94a3b8; font-weight:700;">HIZ:</span>
+              <button class="sim-btn" data-speed="0.5">0.5x</button>
+              <button class="sim-btn active" data-speed="1">1x</button>
+              <button class="sim-btn" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <!-- Adım Açıklama Paneli -->
+          <div class="sim-narration">
+            <div class="sim-narration-title">
+              <span id="narration-badge" class="badge" style="background:#0f9d8a; color:#fff;">KARŞILAŞTIRMA</span>
+              <span id="narration-title">Tüm Besin Grupları Ortak Enerji Kavşağında</span>
+            </div>
+            <p id="narration-desc"></p>
+          </div>
+        </section>
+
+        <!-- SAĞ: Deney Kontrolleri & Canlı Karşılaştırma Paneli -->
+        <aside class="sim-sidebar">
+          <div class="sim-panel">
+            <h3>🧪 Deney &amp; Senaryo Kontrolleri</h3>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Hücrenin Enerji Senaryosu (Kullanım Sırası)</span>
+              </div>
+              <div class="toggle-pills toggle-pills-3">
+                <button class="toggle-pill" data-scenario="carb">1. Normal (Tok)</button>
+                <button class="toggle-pill" data-scenario="fatty">2. Göç / Açlık</button>
+                <button class="toggle-pill" data-scenario="protein">3. Uzun Açlık</button>
+              </div>
+            </div>
+
+            <div class="control-row" id="aa-carbon-row">
+              <div class="control-label">
+                <span>Amino Asit Karbon Sayısı (Protein)</span>
+                <span class="temp-badge" id="aa-carbon-badge">Tümü</span>
+              </div>
+              <div class="toggle-pills toggle-pills-3">
+                <button class="toggle-pill" data-aa="3c">3C → Piruvat</button>
+                <button class="toggle-pill" data-aa="2c">2C → Asetil-CoA</button>
+                <button class="toggle-pill" data-aa="45c">4–5C → Krebs</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Deaminasyon (Protein Atığı) Göstergesi</span>
+              </div>
+              <div id="deamination-status" style="font-size:0.83rem; font-weight:700; padding:0.55rem 0.75rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--ink-secondary);">
+                Karşılaştırmalı modda yalnızca Protein yolunda <strong>NH₃</strong> açığa çıkar.
+              </div>
+            </div>
+          </div>
+
+          <!-- Canlı Karşılaştırma Bilançosu -->
+          <div class="sim-panel">
+            <h3>📊 Seçili Besin Profili</h3>
+            <div class="counter-grid">
+              <div class="counter-box">
+                <div class="counter-name">Katılım Basamağı</div>
+                <div class="counter-val sm" id="stat-entry">Glikoliz / Asetil-CoA / Krebs</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">Glikoliz Katılımı</div>
+                <div class="counter-val sm" id="stat-gly">Besine Göre Değişir</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">Krebs &amp; ETS</div>
+                <div class="counter-val sm" id="stat-common" style="color:#059669;">✓ Hepsinde Ortak</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">Amonyak (NH₃)</div>
+                <div class="counter-val sm" id="stat-nh3"><span class="nh3-alert-pill">Sadece Protein</span></div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">Kullanım Sırası</div>
+                <div class="counter-val sm" id="stat-order">1. K → 2. Y → 3. P</div>
+              </div>
+              <div class="counter-box">
+                <div class="counter-name">Metabolik Su (H₂O)</div>
+                <div class="counter-val sm" id="stat-water" style="color:var(--glycolysis);">En Çok Yağda</div>
+              </div>
+            </div>
+
+            <div class="atp-meter-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; font-weight:800; color:#92400e;">
+                <span>⚡ 1 GRAM BESİNDEN ENERJİ VERİMİ</span>
+                <span id="atp-label">Yağ > Prot > Karb</span>
+              </div>
+              <div class="atp-bar-bg">
+                <div id="atp-bar-fill" class="atp-bar-fill" style="width:100%;"></div>
+              </div>
+              <div id="atp-detail" style="font-size:0.78rem; color:#78350f; font-weight:600;">
+                Birim kütlede en fazla hidrojen (H) yağlarda olduğundan en yüksek ATP yağlardan elde edilir.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tıklanan Bölge Bilgi Kartı -->
+          <div class="sim-panel">
+            <h3>🔍 Yapı / Besin İnceleyici</h3>
+            <div id="inspector-box" class="inspector-box">
+              <strong>İpucu</strong>
+              Sol taraftaki diyagramda <em>Glikoz, Gliserol, Yağ Asitleri, Amino Asitler, Deaminasyon, Glikoliz, Asetil-CoA, Krebs</em> veya <em>ETS</em> kutularına tıklayarak ders kitabı açıklamalarını inceleyin.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/besin-simulation.js"></script>
+</body>
+</html>
